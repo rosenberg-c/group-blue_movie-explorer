@@ -7,7 +7,8 @@
     "dev": "vp dev",
     "build": "tsc -b && vp build",
     "lint": "vp lint",
-    "preview": "vp preview"
+    "preview": "vp preview",
+    "generate:tmdb-types": "swagger-typescript-api generate --path https://developer.themoviedb.org/openapi/tmdb-api.json --output src/api/generated --name tmdb.generated.ts --enum-style union --route-types"
   },
   "dependencies": {
     "react": "^19.3.1",
@@ -23,6 +24,7 @@
     "@vitejs/devtools-rolldown": "^0.8.3",
     "@vitejs/devtools-vite": "^0.8.3",
     "@vitejs/plugin-react": "^6.3.0",
+    "swagger-typescript-api": "^13.15.0",
     "tailwindcss": "^4.3.5",
     "typescript": "~7.0.2",
     "vite": "npm:@voidzero-dev/vite-plus-core@1.6.0",
