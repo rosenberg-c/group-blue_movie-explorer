@@ -1,0 +1,27 @@
+.header {
+  border-bottom: 1px solid #e4e4e7;
+  background: #fff;
+}
+
+.header .container,
+.header nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.header .container {
+  justify-content: space-between;
+  padding-block: 1rem;
+}
+
+.header a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.header nav .active {
+  color: #4f46e5;
+  font-weight: 600;
+}
