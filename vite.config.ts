@@ -7,7 +7,7 @@ export default defineConfig({
   fmt: {
     printWidth: 80,
     // Ignore all root entries, then allow src and its descendants.
-    ignorePatterns: ["/*", "!/src/"],
+    ignorePatterns: ["/*", "!/src/", "*generated*"],
   },
   lint: {
     plugins: ["react", "typescript", "oxc"],
