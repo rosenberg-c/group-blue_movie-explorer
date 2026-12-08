@@ -1,3 +1,10 @@
-.page {
-  background-color: aqua;
+.home-page h1 {
+  margin-bottom: 1rem;
+}
+
+.home-movie-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+  gap: 1.25rem;
+  margin-top: 2rem;
 }
