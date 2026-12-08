@@ -4,7 +4,11 @@ import { defineConfig, lazyPlugins } from "vite-plus";
 
 // https://vite.dev/config/
 export default defineConfig({
-  fmt: {},
+  fmt: {
+    printWidth: 80,
+    // Ignore all root entries, then allow src and its descendants.
+    ignorePatterns: ["/*", "!/src/"],
+  },
   lint: {
     plugins: ["react", "typescript", "oxc"],
     rules: {
