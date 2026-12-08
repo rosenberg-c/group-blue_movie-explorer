@@ -1,5 +1,10 @@
 import { useLayoutEffect, useRef } from "react";
-import { NavigationType, Outlet, useLocation, useNavigationType } from "react-router";
+import {
+  NavigationType,
+  Outlet,
+  useLocation,
+  useNavigationType,
+} from "react-router";
 import { SiteHeader } from "./components/SiteHeader/SiteHeader";
 
 export const SiteLayout = () => {
@@ -34,7 +39,9 @@ export const SiteLayout = () => {
       return;
     }
     pane.scrollTop =
-      navigationType === NavigationType.Pop ? (positions.current.get(location.key) ?? 0) : 0;
+      navigationType === NavigationType.Pop
+        ? (positions.current.get(location.key) ?? 0)
+        : 0;
   }, [location.key, navigationType]);
 
   useLayoutEffect(() => {
@@ -45,8 +52,14 @@ export const SiteLayout = () => {
     }
 
     const updateDimensions = () => {
-      shell.style.setProperty("--site-header-height", `${header.getBoundingClientRect().height}px`);
-      shell.style.setProperty("--skyline-width", `${shell.getBoundingClientRect().width}px`);
+      shell.style.setProperty(
+        "--site-header-height",
+        `${header.getBoundingClientRect().height}px`,
+      );
+      shell.style.setProperty(
+        "--skyline-width",
+        `${shell.getBoundingClientRect().width}px`,
+      );
     };
     updateDimensions();
     const observer = new ResizeObserver(updateDimensions);

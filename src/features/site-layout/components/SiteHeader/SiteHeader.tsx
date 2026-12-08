@@ -15,14 +15,17 @@ export const SiteHeader = ({ headerRef }: { headerRef?: Ref<HTMLElement> }) => {
   const focusVisibleTheme = (mobile: boolean) => {
     const visible = mobile ? "mobile" : "desktop";
     if (focusedTheme.current !== null && focusedTheme.current !== visible) {
-      (mobile ? mobileTheme : desktopTheme).current?.querySelector("select")?.focus();
+      (mobile ? mobileTheme : desktopTheme).current
+        ?.querySelector("select")
+        ?.focus();
     }
   };
 
   useEffect(() => {
     const media = window.matchMedia("(max-width: 42rem)");
     breakpoint.current = media;
-    const onChange = (event: MediaQueryListEvent) => focusVisibleTheme(event.matches);
+    const onChange = (event: MediaQueryListEvent) =>
+      focusVisibleTheme(event.matches);
     media.addEventListener("change", onChange);
     return () => {
       media.removeEventListener("change", onChange);
@@ -36,7 +39,11 @@ export const SiteHeader = ({ headerRef }: { headerRef?: Ref<HTMLElement> }) => {
         <Link to={paths.home} onClick={() => setIsOpen(false)}>
           {headerContent.title}
         </Link>
-        <nav id="primary-navigation" aria-label="Primary navigation" data-open={isOpen}>
+        <nav
+          id="primary-navigation"
+          aria-label="Primary navigation"
+          data-open={isOpen}
+        >
           {navigation.map(({ to, label }) => (
             <NavLink
               key={to}
