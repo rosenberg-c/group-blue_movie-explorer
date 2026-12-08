@@ -8,6 +8,7 @@ import { navigation } from "../../content/navigation";
 import { paths } from "../../../../routes";
 // Header styles
 import "./SiteHeader.css";
+import { headerContent } from "./Header.content";
 
 // SiteHeader component - Top bar with logo, theme toggle and navigation
 export const SiteHeader = ({ headerRef }: { headerRef?: Ref<HTMLElement> }) => {
@@ -35,9 +36,7 @@ export const SiteHeader = ({ headerRef }: { headerRef?: Ref<HTMLElement> }) => {
         {/* Logo - Click to go Home, close mobile menu */}
         <Link to={paths.home} onClick={() => setIsOpen(false)} className="logo">
           <span className="logo-icon">🎬</span>
-          <span>
-            Movie <b>Explorer</b>
-          </span>
+          <span>{headerContent.title}</span>
         </Link>
 
         {/* Right side - Theme button, Navigation and Burger */}

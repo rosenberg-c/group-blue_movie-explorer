@@ -19,6 +19,45 @@
   padding-block: clamp(3rem, 10vh, 7rem);
 }
 
+.site-footer {
+  /* Dark footer styling matches the header and closes the page with a consistent frame. */
+  border-top: 1px solid rgb(255 255 255 / 8%);
+  background: #171923;
+  color: #a1a1aa;
+}
+
+.site-footer .container {
+  /* Keep the footer information aligned in a single row on larger screens. */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 5.5rem;
+}
+
+.site-footer p {
+  margin: 0;
+  color: inherit;
+  font-size: 0.875rem;
+}
+
+.site-footer p:first-child {
+  /* Emphasize the product name while keeping the supporting text subdued. */
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+@media (max-width: 42rem) {
+  /* Stack footer details on narrow screens to prevent cramped or overlapping text. */
+  .site-footer .container {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding-block: 1.25rem;
+  }
+}
+
 .page h1 {
   margin-bottom: 1rem;
 }

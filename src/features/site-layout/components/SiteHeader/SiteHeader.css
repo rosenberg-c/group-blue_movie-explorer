@@ -9,6 +9,20 @@
   top: 0;
   z-index: 100;
   border-bottom: 1px solid #222;
+  /* Keep the header visually separate from page content and above the scrolling area. */
+  position: relative;
+  z-index: 10;
+  border-bottom: 1px solid rgb(255 255 255 / 10%);
+  background: #171923;
+  color: #fff;
+  box-shadow: 0 0.25rem 1.25rem rgb(15 23 42 / 12%);
+}
+
+.header .container,
+.header nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
 }
 
 /* Inner container - Full width, no max-width limit */
@@ -21,6 +35,10 @@
   justify-content: space-between;
   align-items: center;
   box-sizing: border-box;
+  /* Space the brand and navigation apart while keeping a comfortable header height. */
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 4.5rem;
 }
 
 /* Logo - Left side */
@@ -160,5 +178,77 @@ html[data-theme="light"] .nav {
   /* Show nav when burger is clicked */
   .nav[data-open="true"] {
     display: flex;
+  }
+  .header .brand {
+    /* Brand styling establishes a clear visual identity at the start of the header. */
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .header .brand::before {
+    /* Red dot provides a small movie-theme accent without adding extra markup. */
+    content: "";
+    display: inline-block;
+    width: 0.55rem;
+    height: 0.55rem;
+    margin-right: 0.65rem;
+    border-radius: 50%;
+    background: #ef4444;
+    box-shadow: 0 0 0 0.25rem rgb(239 68 68 / 12%);
+    vertical-align: 0.08em;
+  }
+
+  .header nav {
+    /* Small gaps keep navigation items compact and visually grouped. */
+    gap: 0.35rem;
+  }
+
+  .header nav a {
+    /* Rounded navigation links make hover and active states easy to distinguish. */
+    border-radius: 999px;
+    padding: 0.55rem 0.75rem;
+    color: #d4d4d8;
+    font-size: 0.92rem;
+    transition:
+      color 160ms ease,
+      background 160ms ease,
+      transform 160ms ease;
+  }
+
+  .header nav a:hover {
+    /* Hover feedback makes navigation targets feel interactive. */
+    color: #fff;
+    background: rgb(255 255 255 / 8%);
+  }
+
+  .header nav a:active {
+    /* A subtle press movement reinforces click feedback. */
+    transform: translateY(1px);
+  }
+
+  .header nav .active {
+    /* Red active styling mirrors the brand accent and clearly identifies the current page. */
+    color: #fff;
+    background: #ef4444;
+    font-weight: 600;
+  }
+
+  @media (max-width: 42rem) {
+    /* Stack the brand and navigation on small screens while keeping links full-width. */
+    .header .container {
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding-block: 0.85rem;
+    }
+
+    .header nav {
+      width: 100%;
+    }
+
+    .header nav a {
+      flex: 1 1 auto;
+      text-align: center;
+    }
   }
 }
