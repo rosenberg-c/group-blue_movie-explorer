@@ -1,4 +1,5 @@
 import { Api } from "./generated/tmdb.generated";
+import type { PopularResults } from "./types";
 
 const token = import.meta.env.VITE_TMDB_READ_ACCESS_TOKEN;
 const api = new Api<string>({
@@ -8,7 +9,7 @@ const api = new Api<string>({
 });
 api.setSecurityData(token);
 
-export async function getPopular() {
+export async function getPopular(): Promise<PopularResults> {
   if (!token) throw new Error("TMDB_READ_ACCESS_TOKEN is missing");
 
   const result = await api.v3.moviePopularList({ page: 1 });

@@ -1,7 +1,8 @@
 export const homeContent = {
-  hero: {
-    title: "Discover Popular Movies",
-    description: "Explore trending films, ratings, and release details.",
+  movieFallback: {
+    title: "Untitled",
+    language: "Unknown",
+    releaseDate: "Unknown",
   },
   pageTitle: "Popular Movies",
   loadingText: "Loading popular movies...",
