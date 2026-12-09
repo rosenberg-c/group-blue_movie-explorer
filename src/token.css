@@ -2,41 +2,21 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
   --color-bg: #0a0a0a;
+  --color-surface: #1a1a1a;
+  --color-control-bg: #1a1a1a;
   --color-text: #fff;
   --color-text-muted: #ccc;
   --color-border: #333;
-  --color-surface: #1a1a1a;
-  --color-input-bg: #1a1a1a;
-  --color-card-border: #333;
-  --color-poster-bg: #333;
-  --color-button-bg: #1a1a1a;
   --color-accent: #ff2d20;
   --color-accent-text: #fff;
-  --color-header-bg: #171923;
-  --color-header-border: rgb(255 255 255 / 10%);
-  --color-menu-bg: #0a0a0a;
-  --color-menu-hover-bg: rgb(255 255 255 / 8%);
-  --color-footer-bg: #1a1a1a;
-  --color-footer-border: #333;
-  --color-frame-text: #fff;
 }
 
 :root[data-theme="light"] {
   color-scheme: light;
   --color-bg: #fff;
+  --color-surface: #fff;
+  --color-control-bg: #f5f5f5;
   --color-text: #111;
   --color-text-muted: #555;
-  --color-border: #ddd;
-  --color-surface: #fff;
-  --color-input-bg: #f5f5f5;
-  --color-card-border: #e4e4e7;
-  --color-poster-bg: #e4e4e7;
-  --color-button-bg: #f0f0f0;
-  --color-header-bg: #fff;
-  --color-header-border: #e5e5e5;
-  --color-menu-bg: #fff;
-  --color-menu-hover-bg: rgb(0 0 0 / 8%);
-  --color-footer-bg: #fff;
-  --color-footer-border: #e5e5e5;
-  --color-frame-text: #111;
+  --color-border: #e4e4e7;
 }
