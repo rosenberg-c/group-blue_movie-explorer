@@ -1,164 +1,165 @@
-/* ===== HEADER - DARK MODE (Default) ===== */
 .header {
   width: 100%;
-  background: #0a0a0a;
-  color: #fff;
   padding: 14px 0;
   margin: 0;
-  position: sticky; /* Keep header visible while scrolling */
-  top: 0;
-  z-index: 100;
-  border-bottom: 1px solid #222;
+  /* The header sits outside the scrolling pane; relative positioning anchors the mobile menu. */
+  position: relative;
+  z-index: 10;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: 0 0.25rem 1.25rem rgb(15 23 42 / 12%);
 }
 
-/* Inner container - Full width, no max-width limit */
+.header .container,
+.header nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
 .header .container {
   width: 100%;
   max-width: none;
   margin: 0;
   padding: 0 20px;
-  display: flex;
   justify-content: space-between;
-  align-items: center;
+  gap: 1.5rem;
+  min-height: 4.5rem;
   box-sizing: border-box;
 }
 
-/* Logo - Left side */
 .logo {
   display: flex;
   align-items: center;
   gap: 8px;
   font-size: 1.4rem;
   font-weight: 700;
-  color: #fff;
+  color: var(--color-text);
   text-decoration: none;
   white-space: nowrap;
 }
 
-/* "Explorer" part of the logo in red */
 .logo b {
-  color: #ff2d20;
+  color: var(--color-accent);
 }
 
-/* Clapperboard icon background */
 .logo-icon {
-  background: #ff2d20;
+  background: var(--color-accent);
   padding: 4px 7px;
   border-radius: 8px;
 }
 
-/* Right side - Theme button + Navigation + Burger */
 .header-right {
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
-/* Theme toggle button - Sun / Moon */
 .theme-btn {
-  background: #1a1a1a;
-  border: 1px solid #333;
+  background: var(--color-control-bg);
+  border: 1px solid var(--color-border);
   width: 38px;
   height: 38px;
-  border-radius: 50%; /* Circle shape */
+  border-radius: 50%;
   font-size: 1.1rem;
   cursor: pointer;
   flex-shrink: 0;
 }
 
-/* Navigation - Pills */
 .nav {
   display: flex;
   gap: 10px;
 }
 
 .nav-btn {
-  background: #1a1a1a;
-  border: 1px solid #333;
-  color: #fff;
+  background: var(--color-control-bg);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
   padding: 8px 16px;
-  border-radius: 999px; /* Pill shape */
+  border-radius: 999px;
   text-decoration: none;
   font-weight: 600;
   font-size: 0.9rem;
   white-space: nowrap;
 }
 
-/* Active page - Red background */
 .nav-btn.active {
-  background: #ff2d20;
-  border-color: #ff2d20;
-  color: #fff;
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-accent-text);
 }
 
-/* Burger menu button - Hidden on desktop */
 .burger {
   display: none;
   background: none;
   border: none;
-  color: #fff;
+  color: var(--color-text);
   font-size: 1.6rem;
   cursor: pointer;
 }
 
-/* ===== LIGHT MODE ===== */
-/* Theme is set on <html>, so we select html[data-theme="light"] */
-html[data-theme="light"] .header {
-  background: #ffffff;
-  color: #111;
-  border-bottom: 1px solid #e5e5e5;
-}
-
-html[data-theme="light"] .logo {
-  color: #111;
-}
-
-html[data-theme="light"] .theme-btn {
-  background: #f0f0f0;
-  border-color: #ddd;
-}
-
-html[data-theme="light"] .nav-btn {
-  background: #f0f0f0;
-  border-color: #ddd;
-  color: #111;
-}
-
-html[data-theme="light"] .nav-btn.active {
-  background: #ff2d20;
-  border-color: #ff2d20;
-  color: #fff;
-}
-
-html[data-theme="light"] .burger {
-  color: #111;
-}
-
-html[data-theme="light"] .nav {
-  background: #ffffff;
-}
-
-/* ===== MOBILE - Under 672px ===== */
 @media (max-width: 42rem) {
-  /* Show burger on mobile */
   .burger {
     display: block;
   }
 
-  /* Hide nav by default on mobile */
   .nav {
     display: none;
     position: absolute;
     top: 100%;
     left: 0;
     right: 0;
-    background: #0a0a0a;
+    background: var(--color-bg);
     flex-direction: column;
     padding: 16px;
   }
 
-  /* Show nav when burger is clicked */
   .nav[data-open="true"] {
     display: flex;
+  }
+
+  .header nav {
+    gap: 0.35rem;
+    width: 100%;
+  }
+
+  .header nav a {
+    flex: 1 1 auto;
+    border-radius: 999px;
+    padding: 0.55rem 0.75rem;
+    color: var(--color-text-muted);
+    font-size: 0.92rem;
+    text-align: center;
+    transition:
+      color 160ms ease,
+      background 160ms ease,
+      transform 160ms ease;
+  }
+
+  .header nav a:hover {
+    color: var(--color-text);
+    background: rgb(255 255 255 / 8%);
+  }
+
+  :root[data-theme="light"] .header nav a:hover:not(.active) {
+    background: rgb(0 0 0 / 8%);
+  }
+
+  .header nav a:active {
+    transform: translateY(1px);
+  }
+
+  .header nav .active,
+  .header nav .active:hover {
+    color: var(--color-accent-text);
+    background: var(--color-accent);
+    font-weight: 600;
+  }
+
+  .header .container {
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding-block: 0.85rem;
   }
 }
