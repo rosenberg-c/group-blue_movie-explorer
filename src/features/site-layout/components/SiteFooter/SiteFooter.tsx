@@ -46,7 +46,6 @@ export const SiteFooter = () => {
               </NavLink>
             ))}
           </nav>
-
         </div>
 
         {/* ROW 2 - Copyright + Top - Centered */}

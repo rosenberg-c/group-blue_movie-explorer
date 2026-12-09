@@ -53,7 +53,9 @@ body {
   padding: 0;
   background: var(--bg);
   color: var(--text);
-  transition: background 0.3s, color 0.3s; /* Smooth theme change */
+  transition:
+    background 0.3s,
+    color 0.3s; /* Smooth theme change */
 }
 
 /* Main layout containers */

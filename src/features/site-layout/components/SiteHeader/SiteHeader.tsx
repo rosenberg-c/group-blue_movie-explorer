@@ -52,7 +52,11 @@ export const SiteHeader = ({ headerRef }: { headerRef?: Ref<HTMLElement> }) => {
           </button>
 
           {/* Primary navigation - Links from navigation.ts */}
-          <nav data-open={isOpen} className="nav" aria-label="Primary navigation">
+          <nav
+            data-open={isOpen}
+            className="nav"
+            aria-label="Primary navigation"
+          >
             {navigation.map(({ to, label }) => (
               <NavLink
                 key={to}
