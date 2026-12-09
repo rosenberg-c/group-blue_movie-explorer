@@ -1,61 +1,87 @@
-import { useEffect, useRef, useState, type Ref } from "react";
+// React hooks and types
+import { useEffect, useState, type Ref } from "react";
+// Router components for navigation
 import { Link, NavLink } from "react-router";
+// Navigation links - Home, Auth, Favorites, Watch Later
 import { navigation } from "../../content/navigation";
+// App routes - Home, Auth, Favorites, Watch Later paths
 import { paths } from "../../../../routes";
+// Header styles
 import "./SiteHeader.css";
-import { headerContent } from "./Header.content";
 
+// SiteHeader component - Top bar with logo, theme toggle and navigation
 export const SiteHeader = ({ headerRef }: { headerRef?: Ref<HTMLElement> }) => {
+  // Mobile menu open / closed state
   const [isOpen, setIsOpen] = useState(false);
-  const focusedTheme = useRef<"mobile" | "desktop" | null>(null);
-  const mobileTheme = useRef<HTMLSpanElement>(null);
-  const desktopTheme = useRef<HTMLSpanElement>(null);
-  const breakpoint = useRef<MediaQueryList | null>(null);
 
-  const focusVisibleTheme = (mobile: boolean) => {
-    const visible = mobile ? "mobile" : "desktop";
-    if (focusedTheme.current !== null && focusedTheme.current !== visible) {
-      (mobile ? mobileTheme : desktopTheme).current
-        ?.querySelector("select")
-        ?.focus();
-    }
-  };
+  // Theme state - Dark by default
+  // Read saved theme from localStorage on first render
+  const [theme, setTheme] = useState<"dark" | "light">(() => {
+    const saved = localStorage.getItem("theme");
+    return saved === "light" || saved === "dark" ? saved : "dark";
+  });
 
+  // Apply theme to the whole page
+  // data-theme is set on <html>, so App.css can change the whole page
   useEffect(() => {
-    const media = window.matchMedia("(max-width: 42rem)");
-    breakpoint.current = media;
-    const onChange = (event: MediaQueryListEvent) =>
-      focusVisibleTheme(event.matches);
-    media.addEventListener("change", onChange);
-    return () => {
-      media.removeEventListener("change", onChange);
-      breakpoint.current = null;
-    };
-  }, []);
+    document.documentElement.setAttribute("data-theme", theme);
+    // Save theme so it stays after refresh
+    localStorage.setItem("theme", theme);
+  }, [theme]);
 
   return (
-    <header ref={headerRef} className={`header`}>
-      <div className={`container`}>
-        <Link to={paths.home} onClick={() => setIsOpen(false)}>
-          {headerContent.title}
+    <header ref={headerRef} className="header">
+      <div className="container header-inner">
+        {/* Logo - Click to go Home, close mobile menu */}
+        <Link to={paths.home} onClick={() => setIsOpen(false)} className="logo">
+          <span className="logo-icon">🎬</span>
+          <span>
+            Movie <b>Explorer</b>
+          </span>
         </Link>
-        <nav
-          id="primary-navigation"
-          aria-label="Primary navigation"
-          data-open={isOpen}
-        >
-          {navigation.map(({ to, label }) => (
-            <NavLink
-              key={to}
-              to={to}
-              end={to === paths.home}
-              onClick={() => setIsOpen(false)}
-              className={({ isActive }) => (isActive ? `active` : `link`)}
-            >
-              {label}
-            </NavLink>
-          ))}
-        </nav>
+
+        {/* Right side - Theme button, Navigation and Burger */}
+        <div className="header-right">
+          {/* Theme toggle button - Sun for dark mode, Moon for light mode */}
+          <button
+            className="theme-btn"
+            aria-label="Toggle dark / light mode"
+            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+          >
+            {theme === "dark" ? "☀️" : "🌙"}
+          </button>
+
+          {/* Primary navigation - Links from navigation.ts */}
+          <nav data-open={isOpen} className="nav" aria-label="Primary navigation">
+            {navigation.map(({ to, label }) => (
+              <NavLink
+                key={to}
+                to={to}
+                // Home is active only on exact "/" path
+                end={to === paths.home}
+                // Close mobile menu when a link is clicked
+                onClick={() => setIsOpen(false)}
+                // Red background when link is active
+                className={({ isActive }) =>
+                  isActive ? "nav-btn active" : "nav-btn"
+                }
+              >
+                {label}
+              </NavLink>
+            ))}
+          </nav>
+
+          {/* Burger menu button - Visible only on mobile */}
+          {/* Opens / closes the mobile navigation */}
+          <button
+            className="burger"
+            aria-label="Toggle menu"
+            aria-expanded={isOpen}
+            onClick={() => setIsOpen(!isOpen)}
+          >
+            {isOpen ? "✕" : "☰"}
+          </button>
+        </div>
       </div>
     </header>
   );
