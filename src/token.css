@@ -9,6 +9,7 @@
   --color-border: #333;
   --color-accent: #ff2d20;
   --color-accent-text: #fff;
+  --color-backdrop: rgb(0 0 0 / 55%);
 }
 
 :root[data-theme="light"] {
