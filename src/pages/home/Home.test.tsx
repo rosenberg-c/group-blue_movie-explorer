@@ -1,22 +1,32 @@
-import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vite-plus/test";
+// @vitest-environment jsdom
+import { cleanup, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vite-plus/test";
+import { getPopular } from "../../api/api";
 import { Home } from "./Home";
 import { mockMovies } from "./mockMovies";
 
-describe("Home", () => {
-  it("renders the API-shaped mock movies through the card converter", () => {
-    const html = renderToStaticMarkup(<Home />);
+vi.mock("../../api/api", () => ({ getPopular: vi.fn() }));
 
-    expect((html.match(/class="movie-card"/g) ?? []).length).toBe(
+afterEach(cleanup);
+
+describe("Home", () => {
+  it("renders the API-shaped mock movies through the card converter", async () => {
+    vi.mocked(getPopular).mockResolvedValue(mockMovies);
+
+    const { container } = render(<Home />);
+    expect(screen.getByText("Loading popular movies...")).toBeTruthy();
+    await screen.findByText("The Grand Voyage");
+
+    expect(getPopular).toHaveBeenCalledOnce();
+    expect(container.querySelectorAll(".movie-card")).toHaveLength(
       mockMovies.length,
     );
-    expect(html).toContain("The Grand Voyage");
-    expect(html).toContain(
+    expect(container.textContent).toContain(
       "A Very Long Movie Title That Keeps Going Beyond the Card Width",
     );
-    expect(html).toContain("English");
-    expect(html).toContain("Unrated");
-    expect((html.match(/Poster unavailable/g) ?? []).length).toBe(
+    expect(container.textContent).toContain("English");
+    expect(container.textContent).toContain("Unrated");
+    expect(screen.getAllByText("Poster unavailable")).toHaveLength(
       mockMovies.length,
     );
   });
