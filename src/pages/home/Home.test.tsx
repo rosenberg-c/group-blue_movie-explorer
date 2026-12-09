@@ -4,7 +4,7 @@ import { MemoryRouter, Route, Routes, useNavigate } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 import { getPopular, searchMovies } from "../../api/api";
 import { Home } from "./Home";
-import { mockMovies } from "./mockMovies";
+import { mockMovies } from "./Home.test.mockMovies";
 
 vi.mock("../../api/api", () => ({
   getPopular: vi.fn(),
