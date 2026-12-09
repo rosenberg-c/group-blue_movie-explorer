@@ -1,7 +1,7 @@
 import { CardMovie } from "./components/CardMovie/CardMovie";
 import { homeContent } from "./Home.content";
 import { useHomeMovies } from "./useHomeMovies";
-import { mapPopularMovieToCardMovie } from "./utils/mapPopularMovieToCardMovie";
+import { mapMovieToCardMovie } from "./utils/mapMovieToCardMovie";
 import "./Home.css";
 
 export const Home = () => {
@@ -26,9 +26,6 @@ export const Home = () => {
       </main>
     );
   }
-  const mappedMovies = movies
-    .map(mapPopularMovieToCardMovie)
-    .filter((m) => m != null);
 
   return (
     <main className="home-page">
@@ -38,9 +35,12 @@ export const Home = () => {
         </p>
       ) : (
         <div className="home-movie-grid">
-          {mappedMovies.map((movie) => (
-            <CardMovie key={movie.id} movie={movie} />
-          ))}
+          {movies
+            .map(mapMovieToCardMovie)
+            .filter((movie) => movie != null)
+            .map((movie) => (
+              <CardMovie key={movie.id} movie={movie} />
+            ))}
         </div>
       )}
     </main>
