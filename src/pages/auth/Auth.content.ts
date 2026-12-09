@@ -24,8 +24,7 @@ export const authContent = {
     signUp: "Create account",
   },
   success: {
-    signIn: (email: string) => `Signed in as ${email} (demo only).`,
+    signIn: (email: string) => `Signed in as ${email}.`,
     signUp: (name: string) => `Welcome, ${name}! Your account is ready.`,
   },
-  /*demoNote: "Demo only — no real authentication happens.",*/
 } as const;
