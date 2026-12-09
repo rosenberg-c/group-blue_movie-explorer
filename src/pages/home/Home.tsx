@@ -1,12 +1,16 @@
 import { CardMovie } from "./components/CardMovie/CardMovie";
 import { homeContent } from "./Home.content";
-import { getPopular } from "../../api/api";
+import { getPopular, searchMovies } from "../../api/api";
+import { useSearchParams } from "react-router";
 import { useEffect, useState } from "react";
 import type { PopularMovie } from "../../api/types";
 import { mapPopularMovieToCardMovie } from "./utils/mapPopularMovieToCardMovie";
 import "./Home.css";
 
 export const Home = () => {
+  const [searchParams] = useSearchParams();
+  const query = searchParams.get("q")?.trim() ?? null;
+
   const [movies, setMovies] = useState<PopularMovie[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -18,9 +22,10 @@ export const Home = () => {
       try {
         setLoading(true);
         setError(null);
-        const data = await getPopular();
+        setMovies([]);
+        const data = query ? await searchMovies(query) : await getPopular();
         if (isActive) {
-          data && setMovies(data);
+          setMovies(data ?? []);
         }
       } catch (err) {
         if (isActive) {
@@ -35,17 +40,19 @@ export const Home = () => {
       }
     }
 
-    loadMovies();
+    void loadMovies();
 
     return () => {
       isActive = false;
     };
-  }, []);
+  }, [query]);
 
   if (loading) {
     return (
       <main className="home-page">
-        <p className="home-page__status">{homeContent.loadingText}</p>
+        <p className="home-page__status">
+          {query ? homeContent.search.loadingText : homeContent.loadingText}
+        </p>
       </main>
     );
   }
@@ -66,7 +73,9 @@ export const Home = () => {
   return (
     <main className="home-page">
       {movies.length === 0 ? (
-        <p className="home-page__status">{homeContent.emptyText}</p>
+        <p className="home-page__status">
+          {query ? homeContent.search.emptyText : homeContent.emptyText}
+        </p>
       ) : (
         <div className="home-movie-grid">
           {mappedMovies.map((movie) => (
