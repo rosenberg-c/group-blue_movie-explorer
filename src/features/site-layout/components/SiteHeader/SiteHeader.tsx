@@ -23,7 +23,7 @@ export const SiteHeader = ({ headerRef }: { headerRef?: Ref<HTMLElement> }) => {
   });
 
   // Apply theme to the whole page
-  // data-theme is set on <html>, so App.css can change the whole page
+  // data-theme is set on <html>, so token.css can change the whole page
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
     // Save theme so it stays after refresh
