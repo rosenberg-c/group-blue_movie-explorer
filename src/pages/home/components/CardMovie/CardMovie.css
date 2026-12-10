@@ -197,6 +197,31 @@
   color: var(--color-accent-text);
 }
 
+.movie-dialog__auth-prompt {
+  margin-top: 1.25rem;
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  background: var(--color-control-bg);
+  text-align: center;
+}
+
+.movie-dialog__auth-prompt p {
+  margin: 0;
+}
+
+.movie-dialog__auth-prompt p + p {
+  margin-top: 0.5rem;
+}
+
+.movie-dialog__auth-prompt .movie-dialog__actions {
+  margin-top: 1rem;
+}
+
+.movie-dialog__action--secondary {
+  color: var(--color-text-muted);
+}
+
 @media (max-width: 34rem) {
   .movie-dialog__content {
     grid-template-columns: minmax(0, 1fr);

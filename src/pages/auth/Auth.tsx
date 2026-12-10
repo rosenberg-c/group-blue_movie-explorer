@@ -1,11 +1,15 @@
 import { useState, type SubmitEvent } from "react";
+import { useSearchParams } from "react-router";
 import "./Auth.css";
 import { authContent } from "./Auth.content";
 
 type AuthMode = "signin" | "signup";
 
 export const Auth = () => {
-  const [mode, setMode] = useState<AuthMode>("signin");
+  const [searchParams] = useSearchParams();
+  const initialMode: AuthMode =
+    searchParams.get("mode") === "signup" ? "signup" : "signin";
+  const [mode, setMode] = useState<AuthMode>(initialMode);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");

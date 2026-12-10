@@ -15,5 +15,14 @@ export const cardContent = {
   movieActions: "Movie actions",
   favouriteAction: "Favourite",
   watchLaterAction: "Watch later",
-  comingSoon: "Coming soon",
+  authPromptLabel: "Sign in required",
+  authPromptMessage: (destination: string) =>
+    `To save this movie to ${destination}, you need to be logged in.`,
+  favouritesDestination: "your favourites",
+  watchLaterDestination: "your watch later list",
+  accountQuestion: "Do you already have an account?",
+  authChoices: "Authentication options",
+  signIn: "Sign in",
+  createAccount: "Create account",
+  cancel: "Cancel",
 } as const;
