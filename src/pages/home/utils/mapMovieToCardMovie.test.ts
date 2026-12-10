@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
 import type { PopularMovie } from "../../../api/types";
-import { mapPopularMovieToCardMovie } from "./mapPopularMovieToCardMovie";
+import { mapMovieToCardMovie } from "./mapMovieToCardMovie";
 
 describe("mapPopularMovieToCardMovie", () => {
   it("maps an API-shaped popular movie to card fields", () => {
@@ -13,7 +13,7 @@ describe("mapPopularMovieToCardMovie", () => {
       release_date: "2024-01-02",
     };
 
-    expect(mapPopularMovieToCardMovie(movie)).toEqual({
+    expect(mapMovieToCardMovie(movie)).toEqual({
       id: 123,
       title: "Example",
       posterUrl: "https://image.tmdb.org/t/p/w500/poster.jpg",
@@ -24,12 +24,12 @@ describe("mapPopularMovieToCardMovie", () => {
   });
 
   it("returns null when the movie has no id", () => {
-    expect(mapPopularMovieToCardMovie({})).toBeNull();
+    expect(mapMovieToCardMovie({})).toBeNull();
   });
 
   it("handles missing and empty optional fields without losing a zero vote", () => {
     expect(
-      mapPopularMovieToCardMovie({
+      mapMovieToCardMovie({
         id: 0,
         title: "",
         original_title: "Original",
@@ -46,7 +46,7 @@ describe("mapPopularMovieToCardMovie", () => {
       voteAverage: 0,
       releaseDate: "Unknown",
     });
-    expect(mapPopularMovieToCardMovie({ id: 456 })).toEqual({
+    expect(mapMovieToCardMovie({ id: 456 })).toEqual({
       id: 456,
       title: "Untitled",
       posterUrl: null,

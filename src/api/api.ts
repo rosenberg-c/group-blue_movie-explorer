@@ -15,3 +15,10 @@ export async function getPopular(): Promise<PopularResults> {
   const result = await api.v3.moviePopularList({ page: 1 });
   return result.data.results ?? [];
 }
+
+export async function searchMovies(query: string): Promise<PopularResults> {
+  if (!token) throw new Error("TMDB_READ_ACCESS_TOKEN is missing");
+
+  const result = await api.v3.searchMovie({ query, page: 1 });
+  return result.data.results ?? [];
+}

@@ -5,9 +5,7 @@ import { movieFallback } from "./movie-fallback";
 
 const posterSize = "w500";
 
-export const mapPopularMovieToCardMovie = (
-  movie: PopularMovie,
-): CardMovie | null => {
+export const mapMovieToCardMovie = (movie: PopularMovie): CardMovie | null => {
   if (movie.id == null) return null;
 
   return {

@@ -1,7 +1,8 @@
 // React hooks and types
-import { useEffect, useState, type Ref } from "react";
+import { useEffect, useState, type Ref, type SubmitEvent } from "react";
+import { Search } from "lucide-react";
 // Router components for navigation
-import { Link, NavLink } from "react-router";
+import { Link, NavLink, useLocation, useNavigate } from "react-router";
 // Navigation links - Home, Auth, Favorites, Watch Later
 import { navigation } from "../../content/navigation";
 // App routes - Home, Auth, Favorites, Watch Later paths
@@ -14,6 +15,25 @@ import { headerContent } from "./Header.content";
 export const SiteHeader = ({ headerRef }: { headerRef?: Ref<HTMLElement> }) => {
   // Mobile menu open / closed state
   const [isOpen, setIsOpen] = useState(false);
+  const location = useLocation();
+  const navigate = useNavigate();
+  const query = new URLSearchParams(location.search).get("q") ?? "";
+
+  const submitSearch = (event: SubmitEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const params = new URLSearchParams(
+      location.pathname === paths.home ? location.search : "",
+    );
+    const value = new FormData(event.currentTarget).get("q");
+    const trimmed = typeof value === "string" ? value.trim() : "";
+    if (trimmed) {
+      params.set("q", trimmed);
+    } else {
+      params.delete("q");
+    }
+    void navigate({ pathname: paths.home, search: params.toString() });
+    setIsOpen(false);
+  };
 
   // Theme state - Dark by default
   // Read saved theme from localStorage on first render
@@ -38,6 +58,23 @@ export const SiteHeader = ({ headerRef }: { headerRef?: Ref<HTMLElement> }) => {
           <span className="logo-icon">🎬</span>
           <span>{headerContent.title}</span>
         </Link>
+
+        <form className="header-search" role="search" onSubmit={submitSearch}>
+          <label className="header-search__label" htmlFor="movie-search">
+            {headerContent.searchLabel}
+          </label>
+          <input
+            id="movie-search"
+            name="q"
+            type="search"
+            key={query}
+            defaultValue={query}
+            placeholder={headerContent.searchPlaceholder}
+          />
+          <button type="submit" aria-label={headerContent.searchButton}>
+            <Search size={20} aria-hidden="true" />
+          </button>
+        </form>
 
         {/* Right side - Theme button, Navigation and Burger */}
         <div className="header-right">
