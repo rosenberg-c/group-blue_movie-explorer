@@ -1,13 +1,8 @@
-// React hooks and types
-import { useEffect, useState, type Ref, type SubmitEvent } from "react";
 import { Search } from "lucide-react";
-// Router components for navigation
 import { Link, NavLink, useLocation, useNavigate } from "react-router";
-// Navigation links - Home, Auth, Favorites, Watch Later
+import { useEffect, useState, type Ref, type SubmitEvent } from "react";
 import { navigation } from "../../content/navigation";
-// App routes - Home, Auth, Favorites, Watch Later paths
 import { paths } from "../../../../routes";
-// Header styles
 import "./SiteHeader.css";
 import { headerContent } from "./Header.content";
 

@@ -1,8 +1,9 @@
+/* Header - Top bar, sits outside the scrolling pane */
 .header {
   width: 100%;
   padding: 14px 0;
   margin: 0;
-  /* The header sits outside the scrolling pane; relative positioning anchors the mobile menu. */
+  /* Relative positioning anchors the mobile dropdown menu */
   position: relative;
   z-index: 10;
   border-bottom: 1px solid var(--color-border);
@@ -11,6 +12,7 @@
   box-shadow: 0 0.25rem 1.25rem rgb(15 23 42 / 12%);
 }
 
+/* Header layout - Container and nav share flex row */
 .header .container,
 .header nav {
   display: flex;
@@ -29,6 +31,7 @@
   box-sizing: border-box;
 }
 
+/* Logo - Icon + title, links back home */
 .logo {
   display: flex;
   align-items: center;
@@ -96,6 +99,7 @@
   gap: 12px;
 }
 
+/* Theme toggle - Circular sun / moon button */
 .theme-btn {
   background: var(--color-control-bg);
   border: 1px solid var(--color-border);
@@ -107,6 +111,7 @@
   flex-shrink: 0;
 }
 
+/* Desktop navigation - Horizontal pill links */
 .nav {
   display: flex;
   gap: 10px;
@@ -130,6 +135,7 @@
   color: var(--color-accent-text);
 }
 
+/* Burger - Hidden on desktop, shown on mobile */
 .burger {
   display: none;
   background: none;
@@ -139,6 +145,7 @@
   cursor: pointer;
 }
 
+/* ===== Mobile - Single breakpoint, at the end of the file ===== */
 @media (max-width: 42rem) {
   .header-search {
     order: 3;
@@ -150,26 +157,37 @@
     display: block;
   }
 
-  .nav {
+  .header .container {
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding-block: 0.85rem;
+  }
+
+  /* Mobile nav - Hidden by default, shown only when burger is open */
+  /* Uses .header .nav for higher specificity than .header nav above, so it wins without !important */
+  .header .nav {
     display: none;
     position: absolute;
     top: 100%;
     left: 0;
     right: 0;
-    background: var(--color-bg);
+    background: var(--color-surface);
     flex-direction: column;
     padding: 16px;
+    gap: 0.35rem;
+    width: 100%;
+    border-bottom: 1px solid var(--color-border);
+    z-index: 50;
+    box-sizing: border-box;
   }
 
-  .nav[data-open="true"] {
+  /* Mobile nav - Open state, when data-open="true" from the burger */
+  /* Stronger selector than .header .nav, so it wins without !important */
+  .header .nav[data-open="true"] {
     display: flex;
   }
 
-  .header nav {
-    gap: 0.35rem;
-    width: 100%;
-  }
-
+  /* Mobile nav links - Full width, centered, pill shape */
   .header nav a {
     flex: 1 1 auto;
     border-radius: 999px;
@@ -183,29 +201,27 @@
       transform 160ms ease;
   }
 
+  /* Mobile nav link hover - Subtle background */
   .header nav a:hover {
     color: var(--color-text);
     background: rgb(255 255 255 / 8%);
   }
 
+  /* Mobile nav link hover - Light theme variant */
   :root[data-theme="light"] .header nav a:hover:not(.active) {
     background: rgb(0 0 0 / 8%);
   }
 
+  /* Mobile nav link press - Small press effect */
   .header nav a:active {
     transform: translateY(1px);
   }
 
+  /* Mobile nav active link - Accent background */
   .header nav .active,
   .header nav .active:hover {
     color: var(--color-accent-text);
     background: var(--color-accent);
     font-weight: 600;
-  }
-
-  .header .container {
-    align-items: flex-start;
-    gap: 0.75rem;
-    padding-block: 0.85rem;
   }
 }
