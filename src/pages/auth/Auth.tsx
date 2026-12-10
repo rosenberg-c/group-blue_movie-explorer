@@ -2,38 +2,116 @@ import { useState, type SubmitEvent } from "react";
 import { useSearchParams } from "react-router";
 import "./Auth.css";
 import { authContent } from "./Auth.content";
+import {
+  clearSession,
+  getSession,
+  registerUser,
+  saveSession,
+  signInUser,
+  type SessionUser,
+} from "./authStorage";
 
 type AuthMode = "signin" | "signup";
+
+type Feedback = {
+  text: string;
+  kind: "success" | "error";
+};
 
 export const Auth = () => {
   const [searchParams] = useSearchParams();
   const initialMode: AuthMode =
     searchParams.get("mode") === "signup" ? "signup" : "signin";
   const [mode, setMode] = useState<AuthMode>(initialMode);
+  const [session, setSession] = useState<SessionUser | null>(() =>
+    getSession(),
+  );
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-  const [message, setMessage] = useState<string | null>(null);
+  const [feedback, setFeedback] = useState<Feedback | null>(null);
 
   const switchMode = (next: AuthMode) => {
     if (next === mode) {
       return;
     }
     setMode(next);
-    setMessage(null);
+    setFeedback(null);
   };
 
   const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setMessage(
-      mode === "signin"
-        ? authContent.success.signIn(email)
-        : authContent.success.signUp(name),
-    );
+
+    if (mode === "signup") {
+      if (password !== confirmPassword) {
+        setFeedback({
+          text: authContent.errors.passwordsDoNotMatch,
+          kind: "error",
+        });
+        return;
+      }
+
+      const result = registerUser({ name, email, password });
+
+      if (!result.ok) {
+        setFeedback({ text: authContent.errors.emailTaken, kind: "error" });
+        return;
+      }
+
+      const nextSession = { name: result.user.name, email: result.user.email };
+      saveSession(nextSession);
+      setSession(nextSession);
+      return;
+    }
+
+    const result = signInUser(email, password);
+
+    if (!result.ok) {
+      setFeedback({
+        text:
+          result.reason === "not-found"
+            ? authContent.errors.notFound
+            : authContent.errors.wrongPassword,
+        kind: "error",
+      });
+      return;
+    }
+
+    const nextSession = { name: result.user.name, email: result.user.email };
+    saveSession(nextSession);
+    setSession(nextSession);
+  };
+
+  const handleSignOut = () => {
+    clearSession();
+    setSession(null);
+    setFeedback(null);
+    setMode("signin");
+    setName("");
+    setEmail("");
+    setPassword("");
+    setConfirmPassword("");
   };
 
   const isSignIn = mode === "signin";
+
+  if (session) {
+    return (
+      <div className="auth-page">
+        <section className="auth-hero" aria-labelledby="auth-title">
+          <h1 id="auth-title">{authContent.session.title}</h1>
+          <p>{authContent.session.signedInAs(session.name)}</p>
+        </section>
+
+        <section className="auth-card">
+          <button className="auth-submit" type="button" onClick={handleSignOut}>
+            {authContent.session.signOut}
+          </button>
+        </section>
+      </div>
+    );
+  }
 
   return (
     <div className="auth-page">
@@ -134,9 +212,14 @@ export const Auth = () => {
           </button>
         </form>
 
-        {message && (
-          <p className="auth-message" role="status">
-            {message}
+        {feedback && (
+          <p
+            className={`auth-message${
+              feedback.kind === "error" ? " auth-message--error" : ""
+            }`}
+            role={feedback.kind === "error" ? "alert" : "status"}
+          >
+            {feedback.text}
           </p>
         )}
       </section>

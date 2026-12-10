@@ -93,3 +93,8 @@
   background: var(--color-control-bg);
   color: var(--color-text);
 }
+
+.auth-message--error {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
