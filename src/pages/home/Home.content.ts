@@ -11,6 +11,7 @@ export const homeContent = {
   pageTitle: "Popular Movies",
   loadingText: "Loading popular movies...",
   emptyText: "No movies available.",
+  filteredEmptyText: "No movies match the selected year.",
   errorPrefix: "Error:",
   defaultError: "Failed to load movies",
   posterAltFallback: "Movie poster",
