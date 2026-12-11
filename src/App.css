@@ -19,7 +19,7 @@
 
 .site-main {
   flex: 1;
-  padding-block: clamp(3rem, 10vh, 7rem);
+  padding-block: clamp(3rem, 10vh, 2rem);
 }
 
 .page h1 {

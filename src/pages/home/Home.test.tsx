@@ -1,5 +1,11 @@
 // @vitest-environment jsdom
-import { act, cleanup, render, screen } from "@testing-library/react";
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+} from "@testing-library/react";
 import { MemoryRouter, Route, Routes, useNavigate } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 import { getPopular, searchMovies } from "../../api/api";
@@ -119,6 +125,127 @@ describe("Home", () => {
 
     await screen.findByRole("heading", { name: "Create account" });
     expect(screen.getByPlaceholderText("Your name")).toBeTruthy();
+  });
+
+  it("filters fetched popular movies by available release years", async () => {
+    vi.mocked(getPopular).mockResolvedValue([
+      ...mockMovies,
+      { id: 7, title: "Undated", release_date: "" },
+    ]);
+    const { container } = renderHome();
+    await screen.findByRole("button", {
+      name: "Open details for The Grand Voyage",
+    });
+    const year = screen.getByRole("combobox", {
+      name: "Year",
+    }) as HTMLSelectElement;
+    expect(Array.from(year.options, (option) => option.textContent)).toEqual([
+      "All years",
+      "2026",
+      "2025",
+      "2024",
+      "2023",
+      "2022",
+      "2021",
+    ]);
+    fireEvent.change(year, { target: { value: "2024" } });
+    expect(year.value).toBe("2024");
+    expect(container.querySelectorAll(".movie-card")).toHaveLength(1);
+    expect(screen.queryByText("Undated")).toBeNull();
+    expect(
+      screen.getByRole("button", { name: "Open details for The Grand Voyage" }),
+    ).toBeTruthy();
+    fireEvent.change(year, { target: { value: "" } });
+    expect(container.querySelectorAll(".movie-card")).toHaveLength(7);
+  });
+
+  it("sorts search results stably with missing popularity last in both directions", async () => {
+    const movies = [
+      { id: 1, title: "First tie", popularity: 12 },
+      { id: 2, title: "Missing" },
+      { id: 3, title: "Second tie", popularity: 12 },
+      { id: 4, title: "Low", popularity: 2 },
+    ];
+    vi.mocked(searchMovies).mockResolvedValue(movies);
+    const { container } = renderHome("/?q=space");
+    await screen.findByRole("button", { name: "Open details for First tie" });
+    const sort = screen.getByRole("combobox", { name: "Sort by" });
+    const titles = () =>
+      Array.from(
+        container.querySelectorAll(".movie-card h2"),
+        (item) => item.textContent,
+      );
+    expect(titles()).toEqual(["First tie", "Missing", "Second tie", "Low"]);
+    fireEvent.change(sort, { target: { value: "popularity-descending" } });
+    expect(titles()).toEqual(["First tie", "Second tie", "Low", "Missing"]);
+    fireEvent.change(sort, { target: { value: "popularity-ascending" } });
+    expect(titles()).toEqual(["Low", "First tie", "Second tie", "Missing"]);
+    fireEvent.change(sort, { target: { value: "none" } });
+    expect(titles()).toEqual(["First tie", "Missing", "Second tie", "Low"]);
+    expect(searchMovies).toHaveBeenCalledWith("space");
+  });
+
+  it("resets an unavailable year when a new search result set arrives", async () => {
+    vi.mocked(getPopular).mockResolvedValue(mockMovies);
+    vi.mocked(searchMovies).mockResolvedValue([
+      { id: 9, title: "New result", release_date: "2023-02-01" },
+    ]);
+    const Switch = () => {
+      const navigate = useNavigate();
+      return <button onClick={() => navigate("/?q=new")}>New search</button>;
+    };
+    render(
+      <MemoryRouter>
+        <Switch />
+        <Home />
+      </MemoryRouter>,
+    );
+    await screen.findByRole("button", {
+      name: "Open details for The Grand Voyage",
+    });
+    fireEvent.change(screen.getByRole("combobox", { name: "Year" }), {
+      target: { value: "2024" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "New search" }));
+    await screen.findByRole("button", { name: "Open details for New result" });
+    expect(
+      (screen.getByRole("combobox", { name: "Year" }) as HTMLSelectElement)
+        .value,
+    ).toBe("");
+    expect(screen.queryByText("The Grand Voyage")).toBeNull();
+  });
+
+  it("keeps a selected year when the new fetched results still contain it", async () => {
+    vi.mocked(getPopular).mockResolvedValue(mockMovies);
+    vi.mocked(searchMovies).mockResolvedValue([
+      { id: 8, title: "Matching result", release_date: "2024-01-01" },
+      { id: 9, title: "Other result", release_date: "2023-01-01" },
+    ]);
+    const Switch = () => {
+      const navigate = useNavigate();
+      return <button onClick={() => navigate("/?q=new")}>New search</button>;
+    };
+    const { container } = render(
+      <MemoryRouter>
+        <Switch />
+        <Home />
+      </MemoryRouter>,
+    );
+    await screen.findByRole("button", {
+      name: "Open details for The Grand Voyage",
+    });
+    fireEvent.change(screen.getByRole("combobox", { name: "Year" }), {
+      target: { value: "2024" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "New search" }));
+    await screen.findByRole("button", {
+      name: "Open details for Matching result",
+    });
+    expect(
+      (screen.getByRole("combobox", { name: "Year" }) as HTMLSelectElement)
+        .value,
+    ).toBe("2024");
+    expect(container.querySelectorAll(".movie-card")).toHaveLength(1);
   });
 
   it("searches the first page for the URL query and shows a distinct empty state", async () => {
