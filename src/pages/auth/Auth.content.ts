@@ -30,9 +30,4 @@ export const authContent = {
       "No account found with this email. Please create an account first.",
     wrongPassword: "Incorrect password. Please try again.",
   },
-  session: {
-    title: "You are signed in",
-    signedInAs: (name: string) => `Signed in as ${name}.`,
-    signOut: "Sign out",
-  },
 } as const;

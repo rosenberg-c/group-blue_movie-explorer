@@ -1,15 +1,11 @@
 import { useState, type SubmitEvent } from "react";
 import { useSearchParams } from "react-router";
+import { Navigate } from "react-router";
 import "./Auth.css";
 import { authContent } from "./Auth.content";
-import {
-  clearSession,
-  getSession,
-  registerUser,
-  saveSession,
-  signInUser,
-  type SessionUser,
-} from "./authStorage";
+import { useAuth } from "../../features/auth/authContext";
+import { paths } from "../../routes";
+import { registerUser, signInUser } from "./authStorage";
 
 type AuthMode = "signin" | "signup";
 
@@ -26,11 +22,16 @@ export const Auth = () => {
   const [session, setSession] = useState<SessionUser | null>(() =>
     getSession(),
   );
+  const { isAuthenticated, signIn } = useAuth();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [feedback, setFeedback] = useState<Feedback | null>(null);
+
+  if (isAuthenticated) {
+    return <Navigate to={paths.account} replace />;
+  }
 
   const switchMode = (next: AuthMode) => {
     if (next === mode) {
@@ -59,9 +60,7 @@ export const Auth = () => {
         return;
       }
 
-      const nextSession = { name: result.user.name, email: result.user.email };
-      saveSession(nextSession);
-      setSession(nextSession);
+      signIn({ name: result.user.name, email: result.user.email });
       return;
     }
 
@@ -78,40 +77,10 @@ export const Auth = () => {
       return;
     }
 
-    const nextSession = { name: result.user.name, email: result.user.email };
-    saveSession(nextSession);
-    setSession(nextSession);
-  };
-
-  const handleSignOut = () => {
-    clearSession();
-    setSession(null);
-    setFeedback(null);
-    setMode("signin");
-    setName("");
-    setEmail("");
-    setPassword("");
-    setConfirmPassword("");
+    signIn({ name: result.user.name, email: result.user.email });
   };
 
   const isSignIn = mode === "signin";
-
-  if (session) {
-    return (
-      <div className="auth-page">
-        <section className="auth-hero" aria-labelledby="auth-title">
-          <h1 id="auth-title">{authContent.session.title}</h1>
-          <p>{authContent.session.signedInAs(session.name)}</p>
-        </section>
-
-        <section className="auth-card">
-          <button className="auth-submit" type="button" onClick={handleSignOut}>
-            {authContent.session.signOut}
-          </button>
-        </section>
-      </div>
-    );
-  }
 
   return (
     <div className="auth-page">

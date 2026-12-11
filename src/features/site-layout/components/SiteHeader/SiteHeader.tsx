@@ -1,10 +1,11 @@
 import { Search } from "lucide-react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router";
 import { useEffect, useState, type Ref, type SubmitEvent } from "react";
-import { navigation } from "../../content/navigation";
+import { getNavigation } from "../../content/navigation";
 import { paths } from "../../../../routes";
 import "./SiteHeader.css";
 import { headerContent } from "./Header.content";
+import { useAuth } from "../../../auth/authContext";
 
 // SiteHeader component - Top bar with logo, theme toggle and navigation
 export const SiteHeader = ({ headerRef }: { headerRef?: Ref<HTMLElement> }) => {
@@ -13,6 +14,8 @@ export const SiteHeader = ({ headerRef }: { headerRef?: Ref<HTMLElement> }) => {
   const location = useLocation();
   const navigate = useNavigate();
   const query = new URLSearchParams(location.search).get("q") ?? "";
+  const { isAuthenticated } = useAuth();
+  const navItems = getNavigation(isAuthenticated);
 
   const submitSearch = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -88,7 +91,7 @@ export const SiteHeader = ({ headerRef }: { headerRef?: Ref<HTMLElement> }) => {
             className="nav"
             aria-label="Primary navigation"
           >
-            {navigation.map(({ to, label }) => (
+            {navItems.map(({ to, label }) => (
               <NavLink
                 key={to}
                 to={to}

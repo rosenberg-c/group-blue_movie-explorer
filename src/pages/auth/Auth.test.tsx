@@ -1,8 +1,9 @@
 // @vitest-environment jsdom
 import { renderToStaticMarkup } from "react-dom/server";
-import { MemoryRouter } from "react-router";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "vite-plus/test";
+import { MemoryRouter, Route, Routes } from "react-router";
+import { AuthProvider } from "../../features/auth/AuthProvider";
 import { Auth } from "./Auth";
 
 afterEach(cleanup);
@@ -25,9 +26,21 @@ const submit = (name: string) => {
   fireEvent.click(button);
 };
 
+const renderAuth = () =>
+  render(
+    <MemoryRouter initialEntries={["/auth"]}>
+      <AuthProvider>
+        <Routes>
+          <Route path="/auth" element={<Auth />} />
+          <Route path="/account" element={<div>Account page</div>} />
+        </Routes>
+      </AuthProvider>
+    </MemoryRouter>,
+  );
+
 describe("Auth", () => {
   it("renders the sign-in form by default", () => {
-    render(<Auth />);
+    renderAuth();
 
     expect(
       screen.getByRole("heading", { name: "Welcome to Movie Explorer" }),
@@ -38,8 +51,8 @@ describe("Auth", () => {
     expect(screen.queryByLabelText("Confirm password")).toBeNull();
   });
 
-  it("registers a new account and signs the user in", () => {
-    render(<Auth />);
+  it("registers a new account and redirects to the account page", async () => {
+    renderAuth();
 
     fireEvent.click(screen.getByRole("button", { name: "Create account" }));
 
@@ -49,10 +62,10 @@ describe("Auth", () => {
     fill("Confirm password", "secret123");
     submit("Create account");
 
-    expect(screen.getByText("Signed in as Ada.")).toBeTruthy();
+    expect(await screen.findByText("Account page")).toBeTruthy();
   });
 
-  it("signs in an existing user", () => {
+  it("signs in an existing user and redirects to the account page", async () => {
     localStorage.setItem(
       "movie-explorer:users",
       JSON.stringify([
@@ -60,17 +73,28 @@ describe("Auth", () => {
       ]),
     );
 
-    render(<Auth />);
+    renderAuth();
 
     fill("Email", "ada@example.com");
     fill("Password", "secret123");
     submit("Sign in");
 
-    expect(screen.getByText("Signed in as Ada.")).toBeTruthy();
+    expect(await screen.findByText("Account page")).toBeTruthy();
+  });
+
+  it("redirects to the account page when already signed in", async () => {
+    localStorage.setItem(
+      "movie-explorer:session",
+      JSON.stringify({ name: "Ada", email: "ada@example.com" }),
+    );
+
+    renderAuth();
+
+    expect(await screen.findByText("Account page")).toBeTruthy();
   });
 
   it("shows an error when signing in with an unknown email", () => {
-    render(<Auth />);
+    renderAuth();
 
     fill("Email", "nobody@example.com");
     fill("Password", "secret123");
@@ -91,7 +115,7 @@ describe("Auth", () => {
       ]),
     );
 
-    render(<Auth />);
+    renderAuth();
 
     fill("Email", "ada@example.com");
     fill("Password", "wrong-password");
@@ -110,7 +134,7 @@ describe("Auth", () => {
       ]),
     );
 
-    render(<Auth />);
+    renderAuth();
     fireEvent.click(screen.getByRole("button", { name: "Create account" }));
 
     fill("Name", "Other");
@@ -127,7 +151,7 @@ describe("Auth", () => {
   });
 
   it("shows an error when passwords do not match on sign up", () => {
-    render(<Auth />);
+    renderAuth();
     fireEvent.click(screen.getByRole("button", { name: "Create account" }));
 
     fill("Name", "Ada");
