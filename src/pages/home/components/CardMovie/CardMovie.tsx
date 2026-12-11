@@ -1,3 +1,4 @@
+import { Bookmark, Heart, X } from "lucide-react";
 import { useRef, useState } from "react";
 import { cardContent } from "./CardMovie.content";
 import "./CardMovie.css";
@@ -112,6 +113,7 @@ export const CardMovie = ({ movie }: CardMovieProps) => {
             aria-label={cardContent.closeDetails}
             onClick={() => dialogRef.current?.close()}
           >
+            <X size={18} aria-hidden="true" />
             {cardContent.closeButton}
           </button>
           <div className="movie-dialog__poster">
@@ -155,6 +157,7 @@ export const CardMovie = ({ movie }: CardMovieProps) => {
                 aria-disabled="true"
                 title={cardContent.comingSoon}
               >
+                <Heart size={18} aria-hidden="true" />
                 {cardContent.favouriteAction}
               </button>
               <button
@@ -163,6 +166,7 @@ export const CardMovie = ({ movie }: CardMovieProps) => {
                 aria-disabled="true"
                 title={cardContent.comingSoon}
               >
+                <Bookmark size={18} aria-hidden="true" />
                 {cardContent.watchLaterAction}
               </button>
             </div>
