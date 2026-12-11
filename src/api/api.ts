@@ -22,3 +22,17 @@ export async function searchMovies(query: string): Promise<PopularResults> {
   const result = await api.v3.searchMovie({ query, page: 1 });
   return result.data.results ?? [];
 }
+
+export async function getUpcoming(): Promise<PopularResults> {
+  if (!token) throw new Error("TMDB_READ_ACCESS_TOKEN is missing");
+
+  const result = await api.v3.movieUpcomingList({ page: 1 });
+  return result.data.results ?? [];
+}
+
+export async function getTopRated(): Promise<PopularResults> {
+  if (!token) throw new Error("TMDB_READ_ACCESS_TOKEN is missing");
+
+  const result = await api.v3.movieTopRatedList({ page: 1 });
+  return result.data.results ?? [];
+}
