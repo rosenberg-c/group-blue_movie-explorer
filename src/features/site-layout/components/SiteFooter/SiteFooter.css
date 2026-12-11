@@ -55,6 +55,7 @@
 }
 
 .footer-logo-icon {
+  display: inline-flex;
   background: var(--color-accent);
   padding: 2px 6px;
   border-radius: 6px;
@@ -87,6 +88,10 @@
   white-space: nowrap;
 }
 
+.footer-note svg {
+  vertical-align: middle;
+}
+
 .contact-btn {
   background: transparent;
   border: 2px solid var(--color-accent);
@@ -100,6 +105,9 @@
 }
 
 .top-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   background: #ff6b1a;
   border: none;
   color: #fff;

@@ -4,5 +4,7 @@ export const footerContent = {
   // so Explorer can be red. Do not use title for the logo.
   title: "Movie Explorer",
 
-  note: "© 2026 Made with ❤️ + TMDB",
+  noteBeforeHeart: "© 2026 Made with ",
+  heartLabel: "love",
+  noteAfterHeart: " + TMDB",
 };

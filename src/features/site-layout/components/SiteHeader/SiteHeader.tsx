@@ -1,4 +1,4 @@
-import { Search } from "lucide-react";
+import { Clapperboard, Menu, Moon, Search, Sun, X } from "lucide-react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router";
 import { useEffect, useState, type Ref, type SubmitEvent } from "react";
 import { getNavigation } from "../../content/navigation";
@@ -53,7 +53,9 @@ export const SiteHeader = ({ headerRef }: { headerRef?: Ref<HTMLElement> }) => {
       <div className="container header-inner">
         {/* Logo - Click to go Home, close mobile menu */}
         <Link to={paths.home} onClick={() => setIsOpen(false)} className="logo">
-          <span className="logo-icon">🎬</span>
+          <span className="logo-icon">
+            <Clapperboard size={20} aria-hidden="true" />
+          </span>
           <span>{headerContent.title}</span>
         </Link>
 
@@ -82,7 +84,11 @@ export const SiteHeader = ({ headerRef }: { headerRef?: Ref<HTMLElement> }) => {
             aria-label="Toggle dark / light mode"
             onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
           >
-            {theme === "dark" ? "☀️" : "🌙"}
+            {theme === "dark" ? (
+              <Sun size={20} aria-hidden="true" />
+            ) : (
+              <Moon size={20} aria-hidden="true" />
+            )}
           </button>
 
           {/* Primary navigation - Links from navigation.ts */}
@@ -117,7 +123,11 @@ export const SiteHeader = ({ headerRef }: { headerRef?: Ref<HTMLElement> }) => {
             aria-expanded={isOpen}
             onClick={() => setIsOpen(!isOpen)}
           >
-            {isOpen ? "✕" : "☰"}
+            {isOpen ? (
+              <X size={26} aria-hidden="true" />
+            ) : (
+              <Menu size={26} aria-hidden="true" />
+            )}
           </button>
         </div>
       </div>
