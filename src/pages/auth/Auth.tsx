@@ -1,36 +1,81 @@
 import { useState, type SubmitEvent } from "react";
 import { useSearchParams } from "react-router";
+import { Navigate } from "react-router";
 import "./Auth.css";
 import { authContent } from "./Auth.content";
+import { useAuth } from "../../features/auth/authContext";
+import { paths } from "../../routes";
+import { registerUser, signInUser } from "./authStorage";
 
 type AuthMode = "signin" | "signup";
+
+type Feedback = {
+  text: string;
+  kind: "success" | "error";
+};
 
 export const Auth = () => {
   const [searchParams] = useSearchParams();
   const initialMode: AuthMode =
     searchParams.get("mode") === "signup" ? "signup" : "signin";
   const [mode, setMode] = useState<AuthMode>(initialMode);
+
+  const { isAuthenticated, signIn } = useAuth();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-  const [message, setMessage] = useState<string | null>(null);
+  const [feedback, setFeedback] = useState<Feedback | null>(null);
+
+  if (isAuthenticated) {
+    return <Navigate to={paths.account} replace />;
+  }
 
   const switchMode = (next: AuthMode) => {
     if (next === mode) {
       return;
     }
     setMode(next);
-    setMessage(null);
+    setFeedback(null);
   };
 
   const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setMessage(
-      mode === "signin"
-        ? authContent.success.signIn(email)
-        : authContent.success.signUp(name),
-    );
+
+    if (mode === "signup") {
+      if (password !== confirmPassword) {
+        setFeedback({
+          text: authContent.errors.passwordsDoNotMatch,
+          kind: "error",
+        });
+        return;
+      }
+
+      const result = registerUser({ name, email, password });
+
+      if (!result.ok) {
+        setFeedback({ text: authContent.errors.emailTaken, kind: "error" });
+        return;
+      }
+
+      signIn({ name: result.user.name, email: result.user.email });
+      return;
+    }
+
+    const result = signInUser(email, password);
+
+    if (!result.ok) {
+      setFeedback({
+        text:
+          result.reason === "not-found"
+            ? authContent.errors.notFound
+            : authContent.errors.wrongPassword,
+        kind: "error",
+      });
+      return;
+    }
+
+    signIn({ name: result.user.name, email: result.user.email });
   };
 
   const isSignIn = mode === "signin";
@@ -134,9 +179,14 @@ export const Auth = () => {
           </button>
         </form>
 
-        {message && (
-          <p className="auth-message" role="status">
-            {message}
+        {feedback && (
+          <p
+            className={`auth-message${
+              feedback.kind === "error" ? " auth-message--error" : ""
+            }`}
+            role={feedback.kind === "error" ? "alert" : "status"}
+          >
+            {feedback.text}
           </p>
         )}
       </section>

@@ -1,8 +1,17 @@
 import { paths } from "../../../routes";
 
-export const navigation = [
+export type NavigationLink = {
+  to: string;
+  label: string;
+};
+
+export const getNavigation = (isAuthenticated: boolean): NavigationLink[] => [
   { to: paths.home, label: "Home" },
-  { to: paths.auth, label: "Auth" },
-  { to: paths.favorites, label: "Favorites" },
-  { to: paths.watchLater, label: "Watch Later" },
-] as const;
+  ...(isAuthenticated
+    ? [
+        { to: paths.account, label: "My Account" },
+        { to: paths.favorites, label: "Favorites" },
+        { to: paths.watchLater, label: "Watch Later" },
+      ]
+    : [{ to: paths.auth, label: "Auth" }]),
+];

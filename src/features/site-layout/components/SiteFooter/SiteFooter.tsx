@@ -1,16 +1,18 @@
 // Router components for navigation
 import { Link, NavLink } from "react-router";
-// Navigation links - Home, Auth, Favorites, Watch Later
-import { navigation } from "../../content/navigation";
+// Navigation links - depend on whether the user is signed in
+import { getNavigation } from "../../content/navigation";
 // App routes
 import { paths } from "../../../../routes";
 // Footer texts
 import { footerContent } from "./Footer.content";
 // Footer styles
 import "./SiteFooter.css";
+import { useAuth } from "../../../auth/authContext";
 
 // SiteFooter - Two rows: Top row links, Bottom row copyright + Top
 export const SiteFooter = () => {
+  const { isAuthenticated } = useAuth();
   // Scroll back to the top of the page
   const scrollToTop = () => {
     const pane = document.querySelector(".site-scroll-pane");
@@ -35,7 +37,7 @@ export const SiteFooter = () => {
 
           {/* Footer navigation */}
           <nav aria-label="Footer navigation" className="footer-nav">
-            {navigation.map(({ to, label }) => (
+            {getNavigation(isAuthenticated).map(({ to, label }) => (
               <NavLink
                 key={to}
                 to={to}

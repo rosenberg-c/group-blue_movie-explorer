@@ -23,8 +23,11 @@ export const authContent = {
     signIn: "Sign in",
     signUp: "Create account",
   },
-  success: {
-    signIn: (email: string) => `Signed in as ${email}.`,
-    signUp: (name: string) => `Welcome, ${name}! Your account is ready.`,
+  errors: {
+    passwordsDoNotMatch: "Passwords do not match.",
+    emailTaken: "This email is already registered. Please sign in instead.",
+    notFound:
+      "No account found with this email. Please create an account first.",
+    wrongPassword: "Incorrect password. Please try again.",
   },
 } as const;

@@ -1,0 +1,48 @@
+.account-page h1 {
+  margin-bottom: 1rem;
+}
+
+.account-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.account-action {
+  padding: 0.6rem 1.1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-control-bg);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.account-action:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.account-action--signout {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.account-page__header h2 {
+  margin: 0 0 1rem;
+}
+
+.account-movie-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+  gap: 1.25rem;
+}
+
+.account-page__status,
+.account-page__error {
+  margin: 0;
+}

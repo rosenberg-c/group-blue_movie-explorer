@@ -3,6 +3,7 @@ import { act, cleanup, render, screen } from "@testing-library/react";
 import { MemoryRouter, Route, Routes, useNavigate } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 import { getPopular, searchMovies } from "../../api/api";
+import { AuthProvider } from "../../features/auth/AuthProvider";
 import { Auth } from "../auth/Auth";
 import { Home } from "./Home";
 import { mockMovies } from "./Home.test.mockMovies";
@@ -24,10 +25,12 @@ const renderHome = (url = "/") =>
 const renderHomeWithAuth = () =>
   render(
     <MemoryRouter>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/auth" element={<Auth />} />
-      </Routes>
+      <AuthProvider>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/auth" element={<Auth />} />
+        </Routes>
+      </AuthProvider>
     </MemoryRouter>,
   );
 
