@@ -3,6 +3,7 @@ import { act, cleanup, render, screen } from "@testing-library/react";
 import { MemoryRouter, Route, Routes, useNavigate } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 import { getPopular, searchMovies } from "../../api/api";
+import { Auth } from "../auth/Auth";
 import { Home } from "./Home";
 import { mockMovies } from "./Home.test.mockMovies";
 
@@ -20,6 +21,31 @@ const renderHome = (url = "/") =>
     </MemoryRouter>,
   );
 
+const renderHomeWithAuth = () =>
+  render(
+    <MemoryRouter>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/auth" element={<Auth />} />
+      </Routes>
+    </MemoryRouter>,
+  );
+
+const openMovieDetails = (container: HTMLElement) => {
+  const dialog = container.querySelector("dialog");
+  if (!dialog) throw new Error("Movie details dialog was not rendered");
+  Object.defineProperty(dialog, "showModal", {
+    configurable: true,
+    value: () => dialog.setAttribute("open", ""),
+  });
+
+  screen
+    .getByRole("button", {
+      name: "Open details for The Grand Voyage",
+    })
+    .click();
+};
+
 afterEach(() => {
   cleanup();
   vi.clearAllMocks();
@@ -31,7 +57,9 @@ describe("Home", () => {
 
     const { container } = renderHome();
     expect(screen.getByText("Loading popular movies...")).toBeTruthy();
-    await screen.findByText("The Grand Voyage");
+    await screen.findByRole("button", {
+      name: "Open details for The Grand Voyage",
+    });
 
     expect(getPopular).toHaveBeenCalledOnce();
     expect(container.querySelectorAll(".movie-card")).toHaveLength(
@@ -42,9 +70,52 @@ describe("Home", () => {
     );
     expect(container.textContent).toContain("English");
     expect(container.textContent).toContain("Unrated");
-    expect(screen.getAllByText("Poster unavailable")).toHaveLength(
+    expect(container.querySelectorAll(".movie-card__poster span")).toHaveLength(
       mockMovies.length,
     );
+  });
+
+  it.each(["Favourite", "Watch later"])(
+    "%s prompts a logged-out user to authenticate before navigating",
+    async (action) => {
+      vi.mocked(getPopular).mockResolvedValue(mockMovies);
+      const { container } = renderHomeWithAuth();
+      await screen.findByRole("button", {
+        name: "Open details for The Grand Voyage",
+      });
+
+      openMovieDetails(container);
+      act(() => {
+        screen.getByRole("button", { name: action }).click();
+      });
+
+      expect(screen.getByRole("status").textContent).toContain(
+        "you need to be logged in",
+      );
+      act(() => {
+        screen.getByRole("button", { name: "Sign in" }).click();
+      });
+      await screen.findByRole("heading", { name: "Sign in" });
+    },
+  );
+
+  it("opens the create-account tab when selected in the sign-in prompt", async () => {
+    vi.mocked(getPopular).mockResolvedValue(mockMovies);
+    const { container } = renderHomeWithAuth();
+    await screen.findByRole("button", {
+      name: "Open details for The Grand Voyage",
+    });
+
+    openMovieDetails(container);
+    act(() => {
+      screen.getByRole("button", { name: "Favourite" }).click();
+    });
+    act(() => {
+      screen.getByRole("button", { name: "Create account" }).click();
+    });
+
+    await screen.findByRole("heading", { name: "Create account" });
+    expect(screen.getByPlaceholderText("Your name")).toBeTruthy();
   });
 
   it("searches the first page for the URL query and shows a distinct empty state", async () => {
@@ -70,7 +141,9 @@ describe("Home", () => {
   it("renders search results with the existing card mapper", async () => {
     vi.mocked(searchMovies).mockResolvedValue(mockMovies);
     const { container } = renderHome("/?q=voyage");
-    await screen.findByText("The Grand Voyage");
+    await screen.findByRole("button", {
+      name: "Open details for The Grand Voyage",
+    });
     expect(container.querySelectorAll(".movie-card")).toHaveLength(
       mockMovies.length,
     );
@@ -102,10 +175,16 @@ describe("Home", () => {
         <Home />
       </MemoryRouter>,
     );
-    await screen.findByText("The Grand Voyage");
+    await screen.findByRole("button", {
+      name: "Open details for The Grand Voyage",
+    });
     screen.getByRole("button", { name: "Search" }).click();
     await screen.findByText("Searching movies...");
-    expect(screen.queryByText("The Grand Voyage")).toBeNull();
+    expect(
+      screen.queryByRole("button", {
+        name: "Open details for The Grand Voyage",
+      }),
+    ).toBeNull();
     await act(async () => {
       rejectSearch(new Error("Search failed"));
     });
@@ -140,7 +219,11 @@ describe("Home", () => {
     await act(async () => {
       resolveSearch(mockMovies);
     });
-    expect(screen.queryByText("The Grand Voyage")).toBeNull();
+    expect(
+      screen.queryByRole("button", {
+        name: "Open details for The Grand Voyage",
+      }),
+    ).toBeNull();
   });
 
   it("ignores a response after the page unmounts", async () => {
@@ -158,6 +241,10 @@ describe("Home", () => {
     await act(async () => {
       resolveSearch(mockMovies);
     });
-    expect(screen.queryByText("The Grand Voyage")).toBeNull();
+    expect(
+      screen.queryByRole("button", {
+        name: "Open details for The Grand Voyage",
+      }),
+    ).toBeNull();
   });
 });

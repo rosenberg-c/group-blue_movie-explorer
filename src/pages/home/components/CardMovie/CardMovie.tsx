@@ -1,5 +1,7 @@
 import { Bookmark, Heart, X } from "lucide-react";
 import { useRef, useState } from "react";
+import { useNavigate } from "react-router";
+import { paths } from "../../../../routes";
 import { cardContent } from "./CardMovie.content";
 import "./CardMovie.css";
 
@@ -15,13 +17,17 @@ export type CardMovie = {
   releaseDate: string;
 };
 
+type AuthPromptAction = "favourite" | "watchLater";
+
 type CardMovieProps = {
   movie: CardMovie;
 };
 
 export const CardMovie = ({ movie }: CardMovieProps) => {
   const [failedPosterUrl, setFailedPosterUrl] = useState<string | null>(null);
+  const [authPrompt, setAuthPrompt] = useState<AuthPromptAction | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const navigate = useNavigate();
   const posterUrl =
     movie.posterUrl !== failedPosterUrl ? movie.posterUrl : null;
 
@@ -154,8 +160,7 @@ export const CardMovie = ({ movie }: CardMovieProps) => {
               <button
                 className="movie-dialog__action"
                 type="button"
-                aria-disabled="true"
-                title={cardContent.comingSoon}
+                onClick={() => setAuthPrompt("favourite")}
               >
                 <Heart size={18} aria-hidden="true" />
                 {cardContent.favouriteAction}
@@ -163,13 +168,54 @@ export const CardMovie = ({ movie }: CardMovieProps) => {
               <button
                 className="movie-dialog__action"
                 type="button"
-                aria-disabled="true"
-                title={cardContent.comingSoon}
+                onClick={() => setAuthPrompt("watchLater")}
               >
                 <Bookmark size={18} aria-hidden="true" />
                 {cardContent.watchLaterAction}
               </button>
             </div>
+            {authPrompt && (
+              <section
+                className="movie-dialog__auth-prompt"
+                aria-label={cardContent.authPromptLabel}
+              >
+                <p role="status">
+                  {cardContent.authPromptMessage(
+                    authPrompt === "favourite"
+                      ? cardContent.favouritesDestination
+                      : cardContent.watchLaterDestination,
+                  )}
+                </p>
+                <p>{cardContent.accountQuestion}</p>
+                <div
+                  className="movie-dialog__actions"
+                  role="group"
+                  aria-label={cardContent.authChoices}
+                >
+                  <button
+                    className="movie-dialog__action"
+                    type="button"
+                    onClick={() => navigate(paths.auth)}
+                  >
+                    {cardContent.signIn}
+                  </button>
+                  <button
+                    className="movie-dialog__action"
+                    type="button"
+                    onClick={() => navigate(`${paths.auth}?mode=signup`)}
+                  >
+                    {cardContent.createAccount}
+                  </button>
+                  <button
+                    className="movie-dialog__action movie-dialog__action--secondary"
+                    type="button"
+                    onClick={() => setAuthPrompt(null)}
+                  >
+                    {cardContent.cancel}
+                  </button>
+                </div>
+              </section>
+            )}
           </div>
         </div>
       </dialog>
