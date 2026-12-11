@@ -19,9 +19,7 @@ export const Auth = () => {
   const initialMode: AuthMode =
     searchParams.get("mode") === "signup" ? "signup" : "signin";
   const [mode, setMode] = useState<AuthMode>(initialMode);
-  const [session, setSession] = useState<SessionUser | null>(() =>
-    getSession(),
-  );
+
   const { isAuthenticated, signIn } = useAuth();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
