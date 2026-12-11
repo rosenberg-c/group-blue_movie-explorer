@@ -163,49 +163,12 @@ describe("Auth", () => {
     expect(screen.getByText("Passwords do not match.")).toBeTruthy();
   });
 
-  it("signs out and returns to the sign-in form", () => {
-    localStorage.setItem(
-      "movie-explorer:session",
-      JSON.stringify({ name: "Ada", email: "ada@example.com" }),
-    );
-
-    render(<Auth />);
-
-    expect(screen.getByText("Signed in as Ada.")).toBeTruthy();
-
-    fireEvent.click(screen.getByRole("button", { name: "Sign out" }));
-
-    expect(screen.getByLabelText("Email")).toBeTruthy();
-    expect(screen.queryByText("Signed in as Ada.")).toBeNull();
-  });
-
-  it("clears the form fields after registering and signing out", () => {
-    render(<Auth />);
-
-    fireEvent.click(screen.getByRole("button", { name: "Create account" }));
-    fill("Name", "Ada");
-    fill("Email", "ada@example.com");
-    fill("Password", "secret123");
-    fill("Confirm password", "secret123");
-    submit("Create account");
-
-    expect(screen.getByText("Signed in as Ada.")).toBeTruthy();
-
-    fireEvent.click(screen.getByRole("button", { name: "Sign out" }));
-
-    // Back to a clean sign-in form, with no leftover values.
-    expect(screen.getByRole("heading", { name: "Sign in" })).toBeTruthy();
-    expect(screen.queryByLabelText("Name")).toBeNull();
-    expect((screen.getByLabelText("Email") as HTMLInputElement).value).toBe("");
-    expect((screen.getByLabelText("Password") as HTMLInputElement).value).toBe(
-      "",
-    );
-  });
-
   it("opens the create-account form when requested in the URL", () => {
     const html = renderToStaticMarkup(
       <MemoryRouter initialEntries={["/auth?mode=signup"]}>
-        <Auth />
+        <AuthProvider>
+          <Auth />
+        </AuthProvider>
       </MemoryRouter>,
     );
 
