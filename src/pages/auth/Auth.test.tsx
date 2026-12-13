@@ -175,4 +175,19 @@ describe("Auth", () => {
     expect(html).toContain("Create account");
     expect(html).toContain('placeholder="Your name"');
   });
+
+  it("shows an error when the name contains numbers or symbols", () => {
+    renderAuth();
+    fireEvent.click(screen.getByRole("button", { name: "Create account" }));
+
+    fill("Name", "Ada123");
+    fill("Email", "ada@example.com");
+    fill("Password", "secret123");
+    fill("Confirm password", "secret123");
+    submit("Create account");
+
+    expect(
+      screen.getByText("Name can only contain letters and spaces."),
+    ).toBeTruthy();
+  });
 });

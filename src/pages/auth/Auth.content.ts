@@ -26,6 +26,7 @@ export const authContent = {
   errors: {
     passwordsDoNotMatch: "Passwords do not match.",
     emailTaken: "This email is already registered. Please sign in instead.",
+    invalidName: "Name can only contain letters and spaces.",
     notFound:
       "No account found with this email. Please create an account first.",
     wrongPassword: "Incorrect password. Please try again.",

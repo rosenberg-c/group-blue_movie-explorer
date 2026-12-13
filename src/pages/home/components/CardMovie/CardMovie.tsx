@@ -1,6 +1,13 @@
 import { Bookmark, Heart, X } from "lucide-react";
 import { useRef, useState } from "react";
 import { useNavigate } from "react-router";
+import { useAuth } from "../../../../features/auth/authContext";
+import {
+  isFavorite,
+  isInWatchLater,
+  toggleFavorite,
+  toggleWatchLater,
+} from "../../../auth/authStorage";
 import { paths } from "../../../../routes";
 import { cardContent } from "./CardMovie.content";
 import "./CardMovie.css";
@@ -28,6 +35,13 @@ export const CardMovie = ({ movie }: CardMovieProps) => {
   const [authPrompt, setAuthPrompt] = useState<AuthPromptAction | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const navigate = useNavigate();
+  const { session } = useAuth();
+  const [isFavourite, setIsFavourite] = useState(
+    () => !!session && isFavorite(session.email, movie.id),
+  );
+  const [isWatchLater, setIsWatchLater] = useState(
+    () => !!session && isInWatchLater(session.email, movie.id),
+  );
   const posterUrl =
     movie.posterUrl !== failedPosterUrl ? movie.posterUrl : null;
 
@@ -35,6 +49,22 @@ export const CardMovie = ({ movie }: CardMovieProps) => {
     if (!dialogRef.current?.open) {
       dialogRef.current?.showModal();
     }
+  };
+
+  const handleFavourite = () => {
+    if (!session) {
+      setAuthPrompt("favourite");
+      return;
+    }
+    setIsFavourite(toggleFavorite(session.email, movie.id));
+  };
+
+  const handleWatchLater = () => {
+    if (!session) {
+      setAuthPrompt("watchLater");
+      return;
+    }
+    setIsWatchLater(toggleWatchLater(session.email, movie.id));
   };
 
   return (
@@ -160,17 +190,27 @@ export const CardMovie = ({ movie }: CardMovieProps) => {
               <button
                 className="movie-dialog__action"
                 type="button"
-                onClick={() => setAuthPrompt("favourite")}
+                aria-pressed={isFavourite}
+                onClick={handleFavourite}
               >
-                <Heart size={18} aria-hidden="true" />
+                <Heart
+                  size={18}
+                  aria-hidden="true"
+                  fill={isFavourite ? "currentColor" : "none"}
+                />
                 {cardContent.favouriteAction}
               </button>
               <button
                 className="movie-dialog__action"
                 type="button"
-                onClick={() => setAuthPrompt("watchLater")}
+                aria-pressed={isWatchLater}
+                onClick={handleWatchLater}
               >
-                <Bookmark size={18} aria-hidden="true" />
+                <Bookmark
+                  size={18}
+                  aria-hidden="true"
+                  fill={isWatchLater ? "currentColor" : "none"}
+                />
                 {cardContent.watchLaterAction}
               </button>
             </div>

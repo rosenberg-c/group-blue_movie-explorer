@@ -1,14 +1,44 @@
-import { homeContent } from "./Favorites.content";
+import { Navigate } from "react-router";
+import { useAuth } from "../../features/auth/authContext";
+import { useLibraryMovies } from "../../features/library/useLibraryMovies";
+import { paths } from "../../routes";
+import { CardMovie } from "../home/components/CardMovie/CardMovie";
+import { mapMovieToCardMovie } from "../home/utils/mapMovieToCardMovie";
+import { favoritesContent } from "./Favorites.content";
+import "./Favoites.css";
 
 export const Favorites = () => {
+  const { isAuthenticated } = useAuth();
+  const { movies, loading, error } = useLibraryMovies("favorites");
+
+  if (!isAuthenticated) {
+    return <Navigate to={paths.auth} replace />;
+  }
+
   return (
-    <div className={`page`}>
-      <section className={``} aria-labelledby="home-hero-title">
-        <h1 id="home-hero-title" className={``}>
-          {homeContent.hero.title}
-        </h1>
-        <p className={``}>{homeContent.hero.description}</p>
+    <main className="favorites-page">
+      <section aria-labelledby="favorites-title">
+        <h1 id="favorites-title">{favoritesContent.title}</h1>
       </section>
-    </div>
+
+      {loading ? (
+        <p className="favorites-page__status">{favoritesContent.loadingText}</p>
+      ) : error ? (
+        <p className="favorites-page__error" role="alert">
+          {favoritesContent.errorPrefix} {error}
+        </p>
+      ) : movies.length === 0 ? (
+        <p className="favorites-page__status">{favoritesContent.emptyText}</p>
+      ) : (
+        <div className="favorites-grid">
+          {movies
+            .map(mapMovieToCardMovie)
+            .filter((movie) => movie != null)
+            .map((movie) => (
+              <CardMovie key={movie.id} movie={movie} />
+            ))}
+        </div>
+      )}
+    </main>
   );
 };

@@ -228,6 +228,15 @@
   color: var(--color-text-muted);
 }
 
+.movie-dialog__action[aria-pressed="true"] {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.movie-dialog__action[aria-pressed="true"]:hover {
+  color: var(--color-accent-text);
+}
+
 @media (max-width: 34rem) {
   .movie-dialog__content {
     grid-template-columns: minmax(0, 1fr);

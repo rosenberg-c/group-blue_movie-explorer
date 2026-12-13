@@ -14,6 +14,10 @@ type Feedback = {
   kind: "success" | "error";
 };
 
+const NAME_PATTERN = /^[\p{L}]+(?: [\p{L}]+)*$/u;
+
+const isValidName = (name: string) => NAME_PATTERN.test(name.trim());
+
 export const Auth = () => {
   const [searchParams] = useSearchParams();
   const initialMode: AuthMode =
@@ -43,6 +47,14 @@ export const Auth = () => {
     event.preventDefault();
 
     if (mode === "signup") {
+      if (!isValidName(name)) {
+        setFeedback({
+          text: authContent.errors.invalidName,
+          kind: "error",
+        });
+        return;
+      }
+
       if (password !== confirmPassword) {
         setFeedback({
           text: authContent.errors.passwordsDoNotMatch,
