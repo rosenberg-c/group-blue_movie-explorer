@@ -72,6 +72,25 @@ describe("authStorage", () => {
     });
   });
 
+  it("signs in with a mixed-case, whitespace-padded email", () => {
+    registerUser({
+      name: "Ada",
+      email: "Ada@Example.com",
+      password: "secret123",
+    });
+
+    expect(signInUser("  aDA@eXAMPLE.cOM  ", "secret123")).toEqual({
+      ok: true,
+      user: {
+        name: "Ada",
+        email: "Ada@Example.com",
+        password: "secret123",
+        favorites: [],
+        watchLater: [],
+      },
+    });
+  });
+
   it("reports not-found for an unknown email", () => {
     expect(signInUser("nobody@example.com", "secret123")).toEqual({
       ok: false,
