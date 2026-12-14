@@ -5,7 +5,7 @@ import { paths } from "../../routes";
 import { CardMovie } from "../home/components/CardMovie/CardMovie";
 import { mapMovieToCardMovie } from "../home/utils/mapMovieToCardMovie";
 import { favoritesContent } from "./Favorites.content";
-import "./Favoites.css";
+import "./Favorites.css";
 
 export const Favorites = () => {
   const { isAuthenticated } = useAuth();
