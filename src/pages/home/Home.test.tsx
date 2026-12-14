@@ -129,6 +129,19 @@ describe("Home", () => {
     expect(screen.getByPlaceholderText("Your name")).toBeTruthy();
   });
 
+  it("filters popular movies by URL genre and excludes missing genres", async () => {
+    vi.mocked(getPopular).mockResolvedValue([
+      { id: 1, title: "Action", genre_ids: [28, 12] },
+      { id: 2, title: "Drama", genre_ids: [18] },
+      { id: 3, title: "No genres" },
+    ]);
+    const { container } = renderHome("/?genre=28");
+    await screen.findByRole("button", { name: "Open details for Action" });
+    expect(container.querySelectorAll(".movie-card")).toHaveLength(1);
+    expect(screen.queryByText("Drama")).toBeNull();
+    expect(screen.queryByText("No genres")).toBeNull();
+  });
+
   it("filters fetched popular movies by available release years", async () => {
     vi.mocked(getPopular).mockResolvedValue([
       ...mockMovies,

@@ -46,7 +46,7 @@ export const useHomeMovies = () => {
           let result = [...(data ?? [])];
           if (genreId && !query) {
             const genreNumber = Number(genreId);
-            result = result.filter((movie: any) =>
+            result = result.filter((movie) =>
               movie.genre_ids?.includes(genreNumber),
             );
           }
