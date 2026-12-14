@@ -11,7 +11,7 @@ type AuthMode = "signin" | "signup";
 
 type Feedback = {
   text: string;
-  kind: "success" | "error";
+  kind: "error";
 };
 
 const NAME_PATTERN = /^[\p{L}]+(?: [\p{L}]+)*$/u;
@@ -192,12 +192,7 @@ export const Auth = () => {
         </form>
 
         {feedback && (
-          <p
-            className={`auth-message${
-              feedback.kind === "error" ? " auth-message--error" : ""
-            }`}
-            role={feedback.kind === "error" ? "alert" : "status"}
-          >
+          <p className="auth-message auth-message--error" role="alert">
             {feedback.text}
           </p>
         )}

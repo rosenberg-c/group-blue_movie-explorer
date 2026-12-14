@@ -100,11 +100,11 @@ describe("Auth", () => {
     fill("Password", "secret123");
     submit("Sign in");
 
-    expect(
-      screen.getByText(
-        "No account found with this email. Please create an account first.",
-      ),
-    ).toBeTruthy();
+    const alert = screen.getByRole("alert");
+    expect(alert.textContent).toBe(
+      "No account found with this email. Please create an account first.",
+    );
+    expect(alert.classList.contains("auth-message--error")).toBe(true);
   });
 
   it("shows an error when the password is wrong", () => {
