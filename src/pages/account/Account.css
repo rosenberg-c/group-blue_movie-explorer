@@ -36,12 +36,6 @@
   margin: 0 0 1rem;
 }
 
-.account-movie-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
-  gap: 1.25rem;
-}
-
 .account-page__status,
 .account-page__error {
   margin: 0;
