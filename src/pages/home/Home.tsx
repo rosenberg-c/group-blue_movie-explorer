@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { MovieCardGrid } from "./components/MovieCardGrid";
+import { MovieCardGrid } from "../../components/MovieCardGrid/MovieCardGrid";
 import { MovieFilterBar } from "./components/MovieFilterBar/MovieFilterBar";
 import {
   movieSort,

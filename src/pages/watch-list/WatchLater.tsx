@@ -2,7 +2,7 @@ import { Navigate } from "react-router";
 import { useAuth } from "../../features/auth/authContext";
 import { useLibraryMovies } from "../../features/library/useLibraryMovies";
 import { paths } from "../../routes";
-import { MovieCardGrid } from "../home/components/MovieCardGrid";
+import { MovieCardGrid } from "../../components/MovieCardGrid/MovieCardGrid";
 import { watchLaterContent } from "./WatchLater.content";
 import "./WatchLater.css";
 

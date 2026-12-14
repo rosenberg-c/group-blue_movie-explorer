@@ -1,14 +1,14 @@
 import { Bookmark, Heart, X } from "lucide-react";
 import { useRef, useState } from "react";
 import { useNavigate } from "react-router";
-import { useAuth } from "../../../../features/auth/authContext";
+import { useAuth } from "../../../features/auth/authContext";
 import {
   isFavorite,
   isInWatchLater,
   toggleFavorite,
   toggleWatchLater,
-} from "../../../auth/authStorage";
-import { paths } from "../../../../routes";
+} from "../../../pages/auth/authStorage";
+import { paths } from "../../../routes";
 import { cardContent } from "./CardMovie.content";
 import "./CardMovie.css";
 

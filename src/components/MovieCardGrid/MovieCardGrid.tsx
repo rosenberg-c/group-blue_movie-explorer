@@ -1,5 +1,5 @@
-import type { PopularMovie } from "../../../api/types";
-import { mapMovieToCardMovie } from "../utils/mapMovieToCardMovie";
+import type { PopularMovie } from "../../api/types";
+import { mapMovieToCardMovie } from "./mapMovieToCardMovie";
 import { CardMovie } from "./CardMovie/CardMovie";
 import "./MovieCardGrid.css";
 

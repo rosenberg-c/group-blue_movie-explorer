@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import type { PopularMovie } from "../../../api/types";
+import type { PopularMovie } from "../../api/types";
 import { mapMovieToCardMovie } from "./mapMovieToCardMovie";
 
 describe("mapPopularMovieToCardMovie", () => {

@@ -1,7 +1,7 @@
 import { Link, Navigate } from "react-router";
 import { useAuth } from "../../features/auth/authContext";
 import { paths } from "../../routes";
-import { MovieCardGrid } from "../home/components/MovieCardGrid";
+import { MovieCardGrid } from "../../components/MovieCardGrid/MovieCardGrid";
 import { homeContent } from "../home/Home.content";
 import { useHomeMovies } from "../home/useHomeMovies";
 import { accountContent } from "./Account.content";

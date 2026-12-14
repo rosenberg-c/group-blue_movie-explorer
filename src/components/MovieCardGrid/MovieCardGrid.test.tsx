@@ -2,8 +2,8 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, it } from "vite-plus/test";
-import type { PopularMovie } from "../../../api/types";
-import { AuthProvider } from "../../../features/auth/AuthProvider";
+import type { PopularMovie } from "../../api/types";
+import { AuthProvider } from "../../features/auth/AuthProvider";
 import { MovieCardGrid } from "./MovieCardGrid";
 
 const movies: PopularMovie[] = [

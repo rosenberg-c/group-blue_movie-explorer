@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it } from "vite-plus/test";
 
 const style = document.createElement("style");
 style.textContent = readFileSync(
-  "src/pages/home/components/MovieCardGrid.css",
+  "src/components/MovieCardGrid/MovieCardGrid.css",
   "utf8",
 );
 document.head.append(style);
