@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { ArrowUp, Clapperboard, Heart } from "lucide-react";
 // Router components for navigation
 import { Link, NavLink } from "react-router";
@@ -10,10 +11,13 @@ import { footerContent } from "./Footer.content";
 // Footer styles
 import "./SiteFooter.css";
 import { useAuth } from "../../../auth/authContext";
+import ContactUs from "../ContactUs/ContactUs";
 
 // SiteFooter - Two rows: Top row links, Bottom row copyright + Top
 export const SiteFooter = () => {
   const { isAuthenticated } = useAuth();
+  const [showContact, setShowContact] = useState(false);
+
   // Scroll back to the top of the page
   const scrollToTop = () => {
     const pane = document.querySelector(
@@ -54,6 +58,14 @@ export const SiteFooter = () => {
                 {label}
               </NavLink>
             ))}
+
+            <button
+              type="button"
+              className="link"
+              onClick={() => setShowContact(true)}
+            >
+              Contact Us
+            </button>
           </nav>
         </div>
 
@@ -69,6 +81,8 @@ export const SiteFooter = () => {
           </button>
         </div>
       </div>
+
+      {showContact && <ContactUs onClose={() => setShowContact(false)} />}
     </footer>
   );
 };
