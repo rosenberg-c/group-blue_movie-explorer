@@ -100,8 +100,14 @@ describe("Home", () => {
         screen.getByRole("button", { name: action }).click();
       });
 
-      expect(screen.getByRole("status").textContent).toContain(
-        "you need to be logged in",
+      expect(
+        screen.getByRole("region", { name: "Sign in required" }),
+      ).toBeTruthy();
+      expect(
+        screen.getByRole("group", { name: "Authentication options" }),
+      ).toBeTruthy();
+      expect(screen.getByRole("status").textContent).toBe(
+        `To save this movie to ${action === "Favourite" ? "your favourites" : "your watch later list"}, you need to be logged in.`,
       );
       act(() => {
         screen.getByRole("button", { name: "Sign in" }).click();

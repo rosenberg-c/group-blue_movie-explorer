@@ -74,7 +74,7 @@ export const CardMovie = ({ movie }: CardMovieProps) => {
         role="button"
         tabIndex={0}
         aria-haspopup="dialog"
-        aria-label={cardContent.openDetails(movie.title)}
+        aria-label={cardContent.details.open(movie.title)}
         onClick={openDialog}
         onKeyDown={(event) => {
           if (event.key === "Enter" || event.key === " ") {
@@ -87,46 +87,46 @@ export const CardMovie = ({ movie }: CardMovieProps) => {
           {posterUrl ? (
             <img
               src={posterUrl}
-              alt={cardContent.posterAlt(movie.title)}
+              alt={cardContent.poster.alt(movie.title)}
               onError={() => setFailedPosterUrl(posterUrl)}
             />
           ) : (
-            <span>{cardContent.posterUnavailable}</span>
+            <span>{cardContent.poster.unavailable}</span>
           )}
         </div>
         <div className="movie-card__info">
           <h2>{movie.title}</h2>
           <dl>
             <div>
-              <dt>{cardContent.language}</dt>
+              <dt>{cardContent.metadata.language}</dt>
               <dd>{movie.language}</dd>
             </div>
             <div>
-              <dt>{cardContent.voteAverage}</dt>
+              <dt>{cardContent.metadata.voteAverage}</dt>
               <dd>
                 {movie.voteAverage === null
-                  ? cardContent.unrated
+                  ? cardContent.metadata.unrated
                   : movie.voteAverage.toFixed(1)}
               </dd>
             </div>
             <div>
-              <dt>{cardContent.voteCount}</dt>
+              <dt>{cardContent.metadata.voteCount}</dt>
               <dd>
                 {movie.voteCount === null
-                  ? cardContent.unavailable
+                  ? cardContent.metadata.unavailable
                   : movie.voteCount.toLocaleString()}
               </dd>
             </div>
             <div>
-              <dt>{cardContent.popularity}</dt>
+              <dt>{cardContent.metadata.popularity}</dt>
               <dd>
                 {movie.popularity === null
-                  ? cardContent.unavailable
+                  ? cardContent.metadata.unavailable
                   : movie.popularity.toFixed(1)}
               </dd>
             </div>
             <div>
-              <dt>{cardContent.releaseDate}</dt>
+              <dt>{cardContent.metadata.releaseDate}</dt>
               <dd>{movie.releaseDate}</dd>
             </div>
           </dl>
@@ -146,46 +146,46 @@ export const CardMovie = ({ movie }: CardMovieProps) => {
           <button
             className="movie-dialog__close"
             type="button"
-            aria-label={cardContent.closeDetails}
+            aria-label={cardContent.details.close}
             onClick={() => dialogRef.current?.close()}
           >
             <X size={18} aria-hidden="true" />
-            {cardContent.closeButton}
+            {cardContent.details.closeButton}
           </button>
           <div className="movie-dialog__poster">
             {posterUrl ? (
-              <img src={posterUrl} alt={cardContent.posterAlt(movie.title)} />
+              <img src={posterUrl} alt={cardContent.poster.alt(movie.title)} />
             ) : (
-              <span>{cardContent.posterUnavailable}</span>
+              <span>{cardContent.poster.unavailable}</span>
             )}
           </div>
           <div className="movie-dialog__info">
             <h2 id={`movie-dialog-title-${movie.id}`}>{movie.title}</h2>
             <dl>
               <div>
-                <dt>{cardContent.language}</dt>
+                <dt>{cardContent.metadata.language}</dt>
                 <dd>{movie.language}</dd>
               </div>
               <div>
-                <dt>{cardContent.voteAverage}</dt>
+                <dt>{cardContent.metadata.voteAverage}</dt>
                 <dd>
                   {movie.voteAverage === null
-                    ? cardContent.unrated
+                    ? cardContent.metadata.unrated
                     : movie.voteAverage.toFixed(1)}
                 </dd>
               </div>
               <div>
-                <dt>{cardContent.releaseDate}</dt>
+                <dt>{cardContent.metadata.releaseDate}</dt>
                 <dd>{movie.releaseDate}</dd>
               </div>
             </dl>
             <p className="movie-dialog__overview">
-              {movie.overview || cardContent.overviewUnavailable}
+              {movie.overview || cardContent.details.overviewUnavailable}
             </p>
             <div
               className="movie-dialog__actions"
               role="group"
-              aria-label={cardContent.movieActions}
+              aria-label={cardContent.actions.label}
             >
               <button
                 className="movie-dialog__action"
@@ -198,7 +198,7 @@ export const CardMovie = ({ movie }: CardMovieProps) => {
                   aria-hidden="true"
                   fill={isFavourite ? "currentColor" : "none"}
                 />
-                {cardContent.favouriteAction}
+                {cardContent.actions.favourite}
               </button>
               <button
                 className="movie-dialog__action"
@@ -211,47 +211,47 @@ export const CardMovie = ({ movie }: CardMovieProps) => {
                   aria-hidden="true"
                   fill={isWatchLater ? "currentColor" : "none"}
                 />
-                {cardContent.watchLaterAction}
+                {cardContent.actions.watchLater}
               </button>
             </div>
             {authPrompt && (
               <section
                 className="movie-dialog__auth-prompt"
-                aria-label={cardContent.authPromptLabel}
+                aria-label={cardContent.authPrompt.label}
               >
                 <p role="status">
-                  {cardContent.authPromptMessage(
+                  {cardContent.authPrompt.message(
                     authPrompt === "favourite"
-                      ? cardContent.favouritesDestination
-                      : cardContent.watchLaterDestination,
+                      ? cardContent.authPrompt.favouritesDestination
+                      : cardContent.authPrompt.watchLaterDestination,
                   )}
                 </p>
-                <p>{cardContent.accountQuestion}</p>
+                <p>{cardContent.authPrompt.accountQuestion}</p>
                 <div
                   className="movie-dialog__actions"
                   role="group"
-                  aria-label={cardContent.authChoices}
+                  aria-label={cardContent.authPrompt.choices}
                 >
                   <button
                     className="movie-dialog__action"
                     type="button"
                     onClick={() => navigate(paths.auth)}
                   >
-                    {cardContent.signIn}
+                    {cardContent.authPrompt.signIn}
                   </button>
                   <button
                     className="movie-dialog__action"
                     type="button"
                     onClick={() => navigate(`${paths.auth}?mode=signup`)}
                   >
-                    {cardContent.createAccount}
+                    {cardContent.authPrompt.createAccount}
                   </button>
                   <button
                     className="movie-dialog__action movie-dialog__action--secondary"
                     type="button"
                     onClick={() => setAuthPrompt(null)}
                   >
-                    {cardContent.cancel}
+                    {cardContent.authPrompt.cancel}
                   </button>
                 </div>
               </section>
