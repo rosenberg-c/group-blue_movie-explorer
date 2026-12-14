@@ -1,5 +1,5 @@
 import { Api } from "./generated/tmdb.generated";
-import type { PopularResults } from "./types";
+import type { PopularMovie, PopularResults } from "./types";
 
 const token = import.meta.env.VITE_TMDB_READ_ACCESS_TOKEN;
 const api = new Api<string>({
@@ -35,4 +35,11 @@ export async function getTopRated(): Promise<PopularResults> {
 
   const result = await api.v3.movieTopRatedList({ page: 1 });
   return result.data.results ?? [];
+}
+
+export async function getMovieById(id: number): Promise<PopularMovie> {
+  if (!token) throw new Error("TMDB_READ_ACCESS_TOKEN is missing");
+
+  const result = await api.v3.movieDetails(id);
+  return result.data as PopularMovie;
 }

@@ -22,9 +22,11 @@ vi.mock("../../api/api", () => ({
 const renderHome = (url = "/") =>
   render(
     <MemoryRouter initialEntries={[url]}>
-      <Routes>
-        <Route path="/" element={<Home />} />
-      </Routes>
+      <AuthProvider>
+        <Routes>
+          <Route path="/" element={<Home />} />
+        </Routes>
+      </AuthProvider>
     </MemoryRouter>,
   );
 
@@ -196,8 +198,10 @@ describe("Home", () => {
     };
     render(
       <MemoryRouter>
-        <Switch />
-        <Home />
+        <AuthProvider>
+          <Switch />
+          <Home />
+        </AuthProvider>
       </MemoryRouter>,
     );
     await screen.findByRole("button", {
@@ -227,8 +231,10 @@ describe("Home", () => {
     };
     const { container } = render(
       <MemoryRouter>
-        <Switch />
-        <Home />
+        <AuthProvider>
+          <Switch />
+          <Home />
+        </AuthProvider>
       </MemoryRouter>,
     );
     await screen.findByRole("button", {
@@ -301,8 +307,10 @@ describe("Home", () => {
     };
     render(
       <MemoryRouter>
-        <Switch />
-        <Home />
+        <AuthProvider>
+          <Switch />
+          <Home />
+        </AuthProvider>
       </MemoryRouter>,
     );
     await screen.findByRole("button", {
@@ -339,8 +347,10 @@ describe("Home", () => {
     };
     render(
       <MemoryRouter initialEntries={["/?q=alien"]}>
-        <Switch />
-        <Home />
+        <AuthProvider>
+          <Switch />
+          <Home />
+        </AuthProvider>
       </MemoryRouter>,
     );
     expect(searchMovies).toHaveBeenCalledWith("alien");

@@ -2,11 +2,17 @@
 import { beforeEach, describe, expect, it } from "vite-plus/test";
 import {
   clearSession,
+  getFavorites,
   getSession,
   getUsers,
+  getWatchLater,
+  isFavorite,
+  isInWatchLater,
   registerUser,
   saveSession,
   signInUser,
+  toggleFavorite,
+  toggleWatchLater,
 } from "./authStorage";
 
 beforeEach(() => {
@@ -23,7 +29,13 @@ describe("authStorage", () => {
 
     expect(result).toEqual({
       ok: true,
-      user: { name: "Ada", email: "ada@example.com", password: "secret123" },
+      user: {
+        name: "Ada",
+        email: "ada@example.com",
+        password: "secret123",
+        favorites: [],
+        watchLater: [],
+      },
     });
     expect(getUsers()).toHaveLength(1);
   });
@@ -50,7 +62,13 @@ describe("authStorage", () => {
 
     expect(signInUser("ada@example.com", "secret123")).toEqual({
       ok: true,
-      user: { name: "Ada", email: "ada@example.com", password: "secret123" },
+      user: {
+        name: "Ada",
+        email: "ada@example.com",
+        password: "secret123",
+        favorites: [],
+        watchLater: [],
+      },
     });
   });
 
@@ -82,5 +100,30 @@ describe("authStorage", () => {
 
     clearSession();
     expect(getSession()).toBeNull();
+  });
+
+  it("adds and removes favourites per user", () => {
+    registerUser({ name: "Ada", email: "ada@example.com", password: "x" });
+
+    expect(getFavorites("ada@example.com")).toEqual([]);
+    expect(toggleFavorite("ada@example.com", 123)).toBe(true);
+    expect(isFavorite("ada@example.com", 123)).toBe(true);
+    expect(getFavorites("ada@example.com")).toEqual([123]);
+
+    expect(toggleFavorite("ada@example.com", 123)).toBe(false);
+    expect(isFavorite("ada@example.com", 123)).toBe(false);
+    expect(getFavorites("ada@example.com")).toEqual([]);
+  });
+
+  it("keeps the watch later list separate from favourites", () => {
+    registerUser({ name: "Ada", email: "ada@example.com", password: "x" });
+
+    toggleFavorite("ada@example.com", 1);
+    toggleWatchLater("ada@example.com", 2);
+
+    expect(getFavorites("ada@example.com")).toEqual([1]);
+    expect(getWatchLater("ada@example.com")).toEqual([2]);
+    expect(isInWatchLater("ada@example.com", 2)).toBe(true);
+    expect(isFavorite("ada@example.com", 2)).toBe(false);
   });
 });

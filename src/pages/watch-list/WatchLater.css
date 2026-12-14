@@ -1,3 +1,14 @@
-.page {
-  background-color: aqua;
+.watch-later-page h1 {
+  margin-bottom: 1rem;
+}
+
+.watch-later-page__status,
+.watch-later-page__error {
+  margin: 0;
+}
+
+.watch-later-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+  gap: 1.25rem;
 }
