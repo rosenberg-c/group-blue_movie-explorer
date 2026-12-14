@@ -1,3 +1,11 @@
+import {
+  ChevronDown,
+  ChevronUp,
+  Gem,
+  Heart,
+  Play,
+  Sparkles,
+} from "lucide-react";
 import { NavLink, useLocation, useSearchParams } from "react-router";
 import { useState } from "react";
 import { paths } from "../../../../routes";
@@ -39,19 +47,19 @@ export const SideNavbar = () => {
       <div className="side-section">
         <h3>Discover</h3>
         <NavLink to={paths.home} className={isPopularActive ? "active" : ""}>
-          💎 Popular
+          <Gem size={18} aria-hidden="true" /> Popular
         </NavLink>
         <NavLink
           to={paths.upcoming}
           className={currentType === "upcoming" ? "active" : ""}
         >
-          ✨ Upcoming
+          <Sparkles size={18} aria-hidden="true" /> Upcoming
         </NavLink>
         <NavLink
           to={paths.topRated}
           className={currentType === "top-rated" ? "active" : ""}
         >
-          ❤️ Top Rated
+          <Heart size={18} aria-hidden="true" /> Top Rated
         </NavLink>
       </div>
 
@@ -63,7 +71,7 @@ export const SideNavbar = () => {
             to={`${paths.home}?genre=${genre.id}`}
             className={currentGenre === genre.id ? "active" : ""}
           >
-            ▶️ {genre.name}
+            <Play size={18} aria-hidden="true" /> {genre.name}
           </NavLink>
         ))}
 
@@ -71,7 +79,12 @@ export const SideNavbar = () => {
           className="show-all"
           onClick={() => setShowAll((prev) => !prev)}
         >
-          {showAll ? "Show Less ▲" : "Show All ▼"}
+          {showAll ? "Show Less" : "Show All"}
+          {showAll ? (
+            <ChevronUp size={16} aria-hidden="true" />
+          ) : (
+            <ChevronDown size={16} aria-hidden="true" />
+          )}
         </button>
       </div>
     </aside>
