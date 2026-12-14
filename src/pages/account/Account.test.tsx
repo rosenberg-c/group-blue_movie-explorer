@@ -38,7 +38,31 @@ const renderAccountFlow = (initialPath: string) =>
     </MemoryRouter>,
   );
 
-describe("Account sign-out", () => {
+describe("Account", () => {
+  it("renders populated popular movies in the shared grid", async () => {
+    localStorage.setItem(
+      "movie-explorer:session",
+      JSON.stringify({ name: "Ada", email: "ada@example.com" }),
+    );
+    vi.mocked(getPopular).mockResolvedValue([
+      { id: 2, title: "Second" },
+      { title: "No ID" },
+      { id: 1, title: "First" },
+    ]);
+    const { container } = renderAccountFlow("/account");
+
+    expect(await screen.findByRole("heading", { name: "Second" })).toBeTruthy();
+    const grid = container.querySelector(".movie-card-grid");
+    expect(grid).not.toBeNull();
+    expect(
+      Array.from(
+        grid!.querySelectorAll(".movie-card h2"),
+        (title) => title.textContent,
+      ),
+    ).toEqual(["Second", "First"]);
+    expect(screen.queryByText("No ID")).toBeNull();
+  });
+
   it("clears the session and returns to the sign-in form", async () => {
     localStorage.setItem(
       "movie-explorer:session",

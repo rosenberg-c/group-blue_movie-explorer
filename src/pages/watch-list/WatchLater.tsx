@@ -2,8 +2,7 @@ import { Navigate } from "react-router";
 import { useAuth } from "../../features/auth/authContext";
 import { useLibraryMovies } from "../../features/library/useLibraryMovies";
 import { paths } from "../../routes";
-import { CardMovie } from "../home/components/CardMovie/CardMovie";
-import { mapMovieToCardMovie } from "../home/utils/mapMovieToCardMovie";
+import { MovieCardGrid } from "../home/components/MovieCardGrid";
 import { watchLaterContent } from "./WatchLater.content";
 import "./WatchLater.css";
 
@@ -34,14 +33,7 @@ export const WatchLater = () => {
           {watchLaterContent.emptyText}
         </p>
       ) : (
-        <div className="watch-later-grid">
-          {movies
-            .map(mapMovieToCardMovie)
-            .filter((movie) => movie != null)
-            .map((movie) => (
-              <CardMovie key={movie.id} movie={movie} />
-            ))}
-        </div>
+        <MovieCardGrid movies={movies} />
       )}
     </main>
   );

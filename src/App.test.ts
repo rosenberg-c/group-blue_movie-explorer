@@ -3,15 +3,11 @@
 import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it } from "vite-plus/test";
 
-const gridClasses = [
-  "home-movie-grid",
-  "favorites-grid",
-  "watch-later-grid",
-  "account-movie-grid",
-];
-
 const style = document.createElement("style");
-style.textContent = readFileSync("src/App.css", "utf8");
+style.textContent = readFileSync(
+  "src/pages/home/components/MovieCardGrid.css",
+  "utf8",
+);
 document.head.append(style);
 
 afterEach(() => {
@@ -19,9 +15,9 @@ afterEach(() => {
 });
 
 describe("shared movie grid styles", () => {
-  it.each(gridClasses)("applies the same grid layout to %s", (className) => {
+  it("applies the grid layout to movie-card-grid", () => {
     const grid = document.createElement("div");
-    grid.className = className;
+    grid.className = "movie-card-grid";
     document.body.append(grid);
 
     const computed = getComputedStyle(grid);

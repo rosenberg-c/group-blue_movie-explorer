@@ -1,10 +1,9 @@
 import { Link, Navigate } from "react-router";
 import { useAuth } from "../../features/auth/authContext";
 import { paths } from "../../routes";
-import { CardMovie } from "../home/components/CardMovie/CardMovie";
+import { MovieCardGrid } from "../home/components/MovieCardGrid";
 import { homeContent } from "../home/Home.content";
 import { useHomeMovies } from "../home/useHomeMovies";
-import { mapMovieToCardMovie } from "../home/utils/mapMovieToCardMovie";
 import { accountContent } from "./Account.content";
 import "./Account.css";
 
@@ -54,14 +53,7 @@ export const Account = () => {
       ) : movies.length === 0 ? (
         <p className="account-page__status">{homeContent.emptyText}</p>
       ) : (
-        <div className="account-movie-grid">
-          {movies
-            .map(mapMovieToCardMovie)
-            .filter((movie) => movie != null)
-            .map((movie) => (
-              <CardMovie key={movie.id} movie={movie} />
-            ))}
-        </div>
+        <MovieCardGrid movies={movies} />
       )}
     </main>
   );
