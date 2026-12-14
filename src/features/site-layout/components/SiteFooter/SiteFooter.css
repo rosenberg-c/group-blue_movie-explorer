@@ -82,6 +82,7 @@
 }
 
 .footer-note {
+  display: contents;
   color: var(--color-text-muted);
   font-size: 0.9rem;
   margin: 0;
