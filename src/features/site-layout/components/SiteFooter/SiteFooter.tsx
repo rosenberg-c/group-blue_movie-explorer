@@ -15,7 +15,11 @@ export const SiteFooter = () => {
   const { isAuthenticated } = useAuth();
   // Scroll back to the top of the page
   const scrollToTop = () => {
-    const pane = document.querySelector(".site-scroll-pane");
+    const pane = document.querySelector(
+      window.matchMedia("(max-width: 42rem)").matches
+        ? ".site-scroll-pane"
+        : ".site-content-col",
+    );
     if (pane) {
       pane.scrollTo({ top: 0, behavior: "smooth" });
     } else {
