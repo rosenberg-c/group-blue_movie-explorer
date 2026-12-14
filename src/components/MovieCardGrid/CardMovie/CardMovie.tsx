@@ -44,6 +44,10 @@ export const CardMovie = ({ movie }: CardMovieProps) => {
   );
   const posterUrl =
     movie.posterUrl !== failedPosterUrl ? movie.posterUrl : null;
+  const voteAverage =
+    movie.voteAverage == null
+      ? cardContent.metadata.unrated
+      : movie.voteAverage.toFixed(1);
 
   const openDialog = () => {
     if (!dialogRef.current?.open) {
@@ -103,11 +107,7 @@ export const CardMovie = ({ movie }: CardMovieProps) => {
             </div>
             <div>
               <dt>{cardContent.metadata.voteAverage}</dt>
-              <dd>
-                {movie.voteAverage === null
-                  ? cardContent.metadata.unrated
-                  : movie.voteAverage.toFixed(1)}
-              </dd>
+              <dd>{voteAverage}</dd>
             </div>
             <div>
               <dt>{cardContent.metadata.voteCount}</dt>
@@ -168,11 +168,7 @@ export const CardMovie = ({ movie }: CardMovieProps) => {
               </div>
               <div>
                 <dt>{cardContent.metadata.voteAverage}</dt>
-                <dd>
-                  {movie.voteAverage === null
-                    ? cardContent.metadata.unrated
-                    : movie.voteAverage.toFixed(1)}
-                </dd>
+                <dd>{voteAverage}</dd>
               </div>
               <div>
                 <dt>{cardContent.metadata.releaseDate}</dt>
