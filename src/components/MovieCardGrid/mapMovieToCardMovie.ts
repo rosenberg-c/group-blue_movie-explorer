@@ -1,6 +1,6 @@
-import { tmdbImageBaseUrl } from "../../../api/images";
-import type { PopularMovie } from "../../../api/types";
-import type { CardMovie } from "../components/CardMovie/CardMovie";
+import { tmdbImageBaseUrl } from "../../api/images";
+import type { PopularMovie } from "../../api/types";
+import type { CardMovie } from "./CardMovie/CardMovie";
 import { movieFallback } from "./movie-fallback";
 
 const posterSize = "w500";

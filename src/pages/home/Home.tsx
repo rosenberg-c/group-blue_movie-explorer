@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { CardMovie } from "./components/CardMovie/CardMovie";
+import { MovieCardGrid } from "../../components/MovieCardGrid/MovieCardGrid";
 import { MovieFilterBar } from "./components/MovieFilterBar/MovieFilterBar";
 import {
   movieSort,
@@ -8,7 +8,6 @@ import {
 import { homeContent } from "./Home.content";
 import { useHomeMovies } from "./useHomeMovies";
 import { availableYears, filterMovies } from "./utils/filterMovies";
-import { mapMovieToCardMovie } from "./utils/mapMovieToCardMovie";
 import "./Home.css";
 
 export const Home = () => {
@@ -64,14 +63,7 @@ export const Home = () => {
           {visibleMovies.length === 0 ? (
             <p className="home-page__status">{homeContent.filteredEmptyText}</p>
           ) : (
-            <div className="home-movie-grid">
-              {visibleMovies
-                .map(mapMovieToCardMovie)
-                .filter((movie) => movie != null)
-                .map((movie) => (
-                  <CardMovie key={movie.id} movie={movie} />
-                ))}
-            </div>
+            <MovieCardGrid movies={visibleMovies} />
           )}
         </>
       )}

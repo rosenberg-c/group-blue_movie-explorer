@@ -58,10 +58,13 @@ export const registerUser = (user: StoredUser): RegisterResult => {
   return { ok: true, user: normalizedUser };
 };
 
-export const signInUser = (email: string, password: string): SignInResult => {
-  const user = getUsers().find(
-    (existing) => normalizeEmail(existing.email) === normalizeEmail(email),
+const findUser = (email: string): StoredUser | undefined =>
+  getUsers().find(
+    (user) => normalizeEmail(user.email) === normalizeEmail(email),
   );
+
+export const signInUser = (email: string, password: string): SignInResult => {
+  const user = findUser(email);
 
   if (!user) {
     return { ok: false, reason: "not-found" };
@@ -96,11 +99,6 @@ export const saveSession = (user: SessionUser): void => {
 export const clearSession = (): void => {
   localStorage.removeItem(SESSION_KEY);
 };
-
-const findUser = (email: string): StoredUser | undefined =>
-  getUsers().find(
-    (user) => normalizeEmail(user.email) === normalizeEmail(email),
-  );
 
 export const getFavorites = (email: string): number[] =>
   findUser(email)?.favorites ?? [];

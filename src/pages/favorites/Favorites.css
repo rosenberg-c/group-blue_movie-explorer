@@ -1,0 +1,8 @@
+.favorites-page h1 {
+  margin-bottom: 1rem;
+}
+
+.favorites-page__status,
+.favorites-page__error {
+  margin: 0;
+}

@@ -100,8 +100,14 @@ describe("Home", () => {
         screen.getByRole("button", { name: action }).click();
       });
 
-      expect(screen.getByRole("status").textContent).toContain(
-        "you need to be logged in",
+      expect(
+        screen.getByRole("region", { name: "Sign in required" }),
+      ).toBeTruthy();
+      expect(
+        screen.getByRole("group", { name: "Authentication options" }),
+      ).toBeTruthy();
+      expect(screen.getByRole("status").textContent).toBe(
+        `To save this movie to ${action === "Favourite" ? "your favourites" : "your watch later list"}, you need to be logged in.`,
       );
       act(() => {
         screen.getByRole("button", { name: "Sign in" }).click();
@@ -127,6 +133,19 @@ describe("Home", () => {
 
     await screen.findByRole("heading", { name: "Create account" });
     expect(screen.getByPlaceholderText("Your name")).toBeTruthy();
+  });
+
+  it("filters popular movies by URL genre and excludes missing genres", async () => {
+    vi.mocked(getPopular).mockResolvedValue([
+      { id: 1, title: "Action", genre_ids: [28, 12] },
+      { id: 2, title: "Drama", genre_ids: [18] },
+      { id: 3, title: "No genres" },
+    ]);
+    const { container } = renderHome("/?genre=28");
+    await screen.findByRole("button", { name: "Open details for Action" });
+    expect(container.querySelectorAll(".movie-card")).toHaveLength(1);
+    expect(screen.queryByText("Drama")).toBeNull();
+    expect(screen.queryByText("No genres")).toBeNull();
   });
 
   it("filters fetched popular movies by available release years", async () => {

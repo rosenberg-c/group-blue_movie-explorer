@@ -24,19 +24,14 @@ export const filterMovies = (
   );
   if (sort === movieSort.none) return filtered;
 
-  return filtered
-    .map((movie, index) => ({ movie, index }))
-    .sort((a, b) => {
-      const aPopularity = a.movie.popularity;
-      const bPopularity = b.movie.popularity;
-      if (aPopularity == null && bPopularity == null) return a.index - b.index;
-      if (aPopularity == null) return 1;
-      if (bPopularity == null) return -1;
-      const difference =
-        sort === movieSort.popularityDescending
-          ? bPopularity - aPopularity
-          : aPopularity - bPopularity;
-      return difference || a.index - b.index;
-    })
-    .map(({ movie }) => movie);
+  return filtered.sort((a, b) => {
+    const aPopularity = a.popularity;
+    const bPopularity = b.popularity;
+    if (aPopularity == null && bPopularity == null) return 0;
+    if (aPopularity == null) return 1;
+    if (bPopularity == null) return -1;
+    return sort === movieSort.popularityDescending
+      ? bPopularity - aPopularity
+      : aPopularity - bPopularity;
+  });
 };
